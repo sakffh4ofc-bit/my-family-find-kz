@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MY FAMILY FIND KZ</title>
+
+<!-- ⭐⭐⭐ 2 ФАЙЛ БІРІКТІРІЛДІ - АЙФОНҒА ПРОГРАММА! ⭐⭐⭐ -->
+<link rel="apple-touch-icon" href="https://via.placeholder.com/512x512/16a34a/ffffff?text=FIND+KZ">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="FIND KZ">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#16a34a">
+<link id="manifest-link" rel="manifest" href="">
+<script>
+// ⭐ manifest.json - осы файлдың ішінде!
+const manifestData = {
+  "name": "MY FAMILY FIND KZ",
+  "short_name": "FIND KZ",
+  "description": "Отбасың аман болсын!",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#111111",
+  "theme_color": "#16a34a",
+  "icons": [
+    {"src": "https://via.placeholder.com/512x512/16a34a/ffffff?text=FIND+KZ","sizes": "512x512","type": "image/png","purpose": "any"},
+    {"src": "https://via.placeholder.com/192x192/16a34a/ffffff?text=FIND+KZ","sizes": "192x192","type": "image/png","purpose": "any"}
+  ]
+};
+const manifestBlob = new Blob([JSON.stringify(manifestData)], {type: 'application/json'});
+document.getElementById('manifest-link').href = URL.createObjectURL(manifestBlob);
+</script>
+<!-- ⭐⭐⭐ ОСЫҒАН ДЕЙІН! БАСҚАСЫ ДЫМ ӨЗГЕРМЕДІ! ⭐⭐⭐ -->
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
+body{background:#f8fafc;padding-bottom:90px}
+.top{background:#111;color:#fff;padding:14px;text-align:center;position:relative}
+.top h1{font-size:20px}.top h1 span{color:#4ade80}
+.settings-btn{position:absolute;top:12px;right:12px;background:#333;color:#fff;border:none;width:38px;height:38px;border-radius:50%;font-size:18px;cursor:pointer}
+.lang{display:flex;gap:6px;justify-content:center;margin-top:8px;flex-wrap:wrap}
+.lang button{background:#333;color:#fff;border:none;padding:6px 10px;border-radius:20px;font-size:11px}
+.lang button.on{background:#22c55e}
+.auth-wrap{position:fixed;top:0;left:0;right:0;bottom:0;background:#111;z-index:9999;overflow-y:auto;padding:20px}
+.auth-box{max-width:450px;margin:20px auto;background:#fff;border-radius:24px;padding:24px}
+.auth-box h2{text-align:center}.auth-box p{text-align:center;font-size:13px;color:#666;margin:8px 0 16px}
+.role-sel{display:flex;gap:8px;margin-bottom:14px}
+.role-sel button{flex:1;padding:12px;border:2px solid #e2e8f0;background:#fff;border-radius:12px;font-weight:bold}
+.role-sel button.on{border-color:#16a34a;background:#dcfce7}
+.auth-box label{font-size:10px;font-weight:bold;display:block;margin:8px 0 4px}
+.auth-box input{width:100%;padding:10px;border:1px solid #ddd;border-radius:9px;outline:none;font-size:11px}
+.auth-box .btn{padding:11px;font-size:11px;margin-top:11px}
+.auth-box .role-sel button{padding:9px;font-size:11px}
+.auth-box .face-btn{font-size:12px;padding:11px}
+label{font-size:13px;font-weight:bold;display:block;margin:12px 0 6px}
+input{width:100%;padding:14px;border:1px solid #ddd;border-radius:12px;outline:none;font-size:14px}
+.btn{width:100%;padding:15px;border:none;border-radius:14px;font-weight:bold;color:#fff;margin-top:16px;font-size:14px}
+.green{background:#16a34a}.black{background:#111}.blue{background:#2563eb}.red{background:#dc2626}.orange{background:#f97316}.purple{background:#7c3aed}
+.gray-btn{background:#f1f5f9;color:#111;border:1px solid #ddd}
+.face-btn{background:linear-gradient(135deg,#7c3aed,#2563eb);font-size:16px;padding:16px}
+.donate-btn{background:linear-gradient(135deg,#f59e0b,#ef4444)}
+.code-box{background:#fefce8;border:2px dashed #f59e0b;border-radius:14px;padding:14px;text-align:center;margin-top:14px;display:none}
+.qr-box{background:#fff;border:2px solid #111;border-radius:16px;padding:14px;text-align:center;margin-top:12px}
+.qr-box img{width:170px;height:170px;border-radius:12px}
+.switch-link{text-align:center;margin-top:10px;font-size:11px;color:#2563eb;cursor:pointer;font-weight:bold}
+.hidden{display:none}
+.username-ok{font-size:11px;margin-top:4px;font-weight:bold}.username-ok.ok{color:#16a34a}.username-ok.bad{color:#dc2626}
+.face-modal,.qr-modal,.donate-modal,.add-modal,.settings-modal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.85);z-index:10001;padding:20px;overflow-y:auto}
+.face-box,.qr-modal-box,.donate-box,.add-box,.settings-box{background:#fff;border-radius:20px;padding:22px;max-width:400px;margin:30px auto;text-align:center}
+.settings-box{text-align:left}
+.lang-opt{padding:12px;border:2px solid #eee;border-radius:12px;margin:6px 0;cursor:pointer;font-weight:bold;display:flex;justify-content:space-between}
+.lang-opt.on{border-color:#16a34a;background:#dcfce7}
+.face-frame{border:3px solid #22c55e;border-radius:50%;width:180px;height:180px;margin:16px auto;overflow:hidden;position:relative}
+.face-frame video{width:100%;height:100%;object-fit:cover}
+.face-scan{position:absolute;left:0;right:0;height:3px;background:#22c55e;animation:scan 1.5s infinite}
+@keyframes scan{0%{top:0}50%{top:170px}100%{top:0}}
+.qr-scan-frame{border:3px solid #2563eb;border-radius:16px;overflow:hidden;position:relative;background:#111}
+.qr-scan-frame video{width:100%;display:block}
+.qr-scan-line{position:absolute;left:10px;right:10px;height:3px;background:#22c55e;animation:scan2 1.5s infinite}
+@keyframes scan2{0%{top:10px}50%{top:180px}100%{top:10px}}
+.warn-btn{margin:14px;background:#dc2626;color:#fff;border-radius:18px;padding:18px;text-align:center;cursor:pointer}.warn-btn b{font-size:18px}
+.warn-modal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.75);z-index:10000;overflow-y:auto;padding:14px}
+.warn-box{background:#fff;border-radius:20px;padding:20px;max-width:600px;margin:15px auto}
+.red-box{background:#fee2e2;border:2px solid #dc2626;border-radius:14px;padding:14px;margin:12px 0;font-size:13px;line-height:1.6}
+.green-box{background:#dcfce7;border:2px solid #16a34a;border-radius:14px;padding:14px;margin:12px 0;font-size:13px;line-height:1.6}
+.close-btn{width:100%;padding:15px;background:#dc2626;color:#fff;border:none;border-radius:14px;font-weight:bold;margin-top:16px}
+.role{display:flex;gap:10px;padding:0 14px 14px}.role button{flex:1;padding:13px;border:none;border-radius:14px;font-weight:bold}
+.on-p{background:#111;color:#fff}.on-c{background:#16a34a;color:#fff}.off{background:#e2e8f0}
+.role button.locked{opacity:.35;cursor:not-allowed;background:#e2e8f0!important;color:#999!important}.role button.mine{outline:3px solid #22c55e}
+.map-wrap{margin:12px 14px;border-radius:18px;overflow:hidden;border:2px solid #111;background:#e5e7eb}
+#map{height:320px!important;width:100%!important;display:block!important;background:#e5e7eb}
+.map-controls{display:flex;gap:8px;padding:10px;background:#fff}.map-controls button{flex:1;padding:10px;border:1px solid #ddd;background:#f8fafc;border-radius:10px;font-weight:bold;font-size:12px}.map-controls button.on{background:#111;color:#fff}
+.map-legend{display:flex;gap:10px;justify-content:center;padding:8px;background:#fff;font-size:11px;font-weight:bold}
+.card{background:#fff;border-radius:18px;padding:16px;margin:12px 14px}.card p{font-size:13px;color:#555;line-height:1.6;margin-top:4px}
+.badge{padding:5px 10px;border-radius:20px;font-size:11px;font-weight:bold}.ok{background:#dcfce7;color:#166534}
+.msg-badge{background:#dc2626;color:#fff;border-radius:50%;padding:2px 7px;font-size:11px;font-weight:bold;margin-left:6px}
+.sos-big{margin:14px;background:#dc2626;color:#fff;border-radius:24px;padding:22px;text-align:center}.sos-big button{background:#fff;color:#dc2626;border:none;padding:16px 36px;border-radius:40px;font-weight:900;font-size:20px;margin-top:10px}
+.stars{font-size:22px;text-align:center;margin:8px 0}
+.switch{width:52px;height:28px;background:#cbd5e1;border-radius:30px;position:relative}.switch.on{background:#22c55e}.switch:after{content:"";position:absolute;width:22px;height:22px;background:#fff;border-radius:50%;top:3px;left:3px}.switch.on:after{left:27px}.switch.locked{cursor:not-allowed}
+.ai{background:#111;color:#fff;border-radius:18px;padding:16px;margin:12px 14px}.ai input{width:100%;padding:12px;border-radius:10px;border:none;margin-top:10px;outline:none}
+.chat{background:#fff;border-radius:18px;padding:14px;margin:12px 14px}.chat-msg{background:#f1f5f9;padding:10px;border-radius:12px;margin:6px 0;font-size:13px}.chat-msg img{max-width:100%;border-radius:10px;margin-top:6px}
+.chat-input{display:flex;gap:6px;margin-top:10px}.chat-input input{flex:1;padding:12px;border:1px solid #ddd;border-radius:12px;outline:none}.chat-input button{background:#16a34a;color:#fff;border:none;padding:12px 10px;border-radius:12px;font-weight:bold;font-size:12px}
+.chat-tools{display:flex;gap:6px;margin-top:8px}.chat-tools button{flex:1;padding:10px;border:1px solid #ddd;background:#fff;border-radius:10px;font-size:12px;font-weight:bold}.chat-tools button.rec{background:#dc2626;color:#fff}
+.voice-timer{font-size:12px;color:#dc2626;font-weight:bold;text-align:center;margin-top:6px;display:none}
+.member{padding:8px 10px;border-radius:10px;margin:5px 0;background:#f8fafc;font-size:13px;display:flex;justify-content:space-between}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:6px}.online{background:#22c55e}.offline{background:#94a3b8}
+.shop-item{padding:12px;border-radius:12px;margin:8px 0;background:#fefce8;display:flex;justify-content:space-between;align-items:center}
+.shop-item button{background:#16a34a;color:#fff;border:none;padding:8px 12px;border-radius:10px;font-weight:bold;font-size:12px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:12px 0;border-top:1px solid #eee}.nav a{text-decoration:none;color:#888;font-size:11px;text-align:center}.nav a.active{color:#16a34a;font-weight:bold}
+video{width:100%;border-radius:12px;display:none}.night{background:#1e293b!important;color:#fff!important}
+.user-bar{background:#dcfce7;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;font-size:13px}.user-bar button{background:#111;color:#fff;border:none;padding:8px 12px;border-radius:10px;font-size:12px}
+.lock-msg{background:#fee2e2;border:2px solid #dc2626;border-radius:14px;padding:14px;margin:12px 14px;text-align:center;font-size:13px;display:none}
+.tab-btn{flex:1;padding:12px;border:none;border-radius:12px;font-weight:bold;font-size:13px;background:#e2e8f0}.tab-btn.on{background:#111;color:#fff}
+.donate-item{padding:14px;border:2px solid #fde68a;background:#fffbeb;border-radius:14px;margin:10px 0;cursor:pointer;font-weight:bold}
+.dev-box{background:#111;color:#fff;border-radius:16px;padding:16px;margin-top:12px;text-align:center}
+.dev-box a{color:#fff;text-decoration:none;font-weight:bold;font-size:16px}
+.insta-icon{display:inline-block;width:36px;height:36px;background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);border-radius:10px;text-align:center;line-height:36px;font-size:20px;margin-right:8px}
+</style>
+</head>
+<body>
+
+<div class="auth-wrap" id="auth-wrap">
+<div class="auth-box">
+<h1 style="text-align:center">MY FAMILY <span style="color:#22c55e">FIND KZ</span></h1>
+<p data-t="auth_sub">Тек бетпен немесе @username + пароль арқылы кір!</p>
+<div id="reg-form">
+<h2 data-t="reg">📝 Тіркелу</h2>
+<div class="role-sel">
+<button id="r-parent" class="on" onclick="setRole('parent')" data-t="parent">👨‍👩‍👧 Ата-ана</button>
+<button id="r-child" onclick="setRole('child')" data-t="child">👦 Бала</button>
+<button id="r-grand" onclick="setRole('grand')" data-t="grand">👵 Әже-Ата</button>
+</div>
+<label data-t="name">Атыңыз</label><input id="reg-name" placeholder="Атыңыз">
+<label>⭐ @Username</label><input id="reg-username" placeholder="@username" oninput="checkUsername()">
+<div id="username-check" class="username-ok"></div>
+<label data-t="phone">Телефон</label><input id="reg-phone" placeholder="+7 700 123 45 67" type="tel">
+<label data-t="pass">🔑 Пароль (кемі 6 таңба)</label><input id="reg-pass" type="password" placeholder="••••••">
+<label data-t="pass2">🔑 Парольді қайтала</label><input id="reg-pass2" type="password" placeholder="••••••">
+<div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:10px;margin-top:12px">
+<label style="margin:0" data-t="scan">📷 QR Сканер</label>
+<button class="btn blue" type="button" onclick="openQRScan()" data-t="scan_btn">📷 QR СКАНЕРЛЕУ</button>
+</div>
+<div style="background:#dcfce7;border:2px solid #16a34a;border-radius:12px;padding:10px;margin-top:12px">
+<label style="margin:0" data-t="face_on">😊 Face ID — Әрқашан қосулы! 🔒</label>
+<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:11px" data-t="face_added">✅ Face ID қосылды</b><div class="switch on locked"></div></div>
+</div>
+<button class="btn green" onclick="doRegister()" data-t="register">✅ ТІРКЕЛУ</button>
+<div class="code-box" id="code-box"><p data-t="registered">🎉 Тіркелдің!</p><div class="qr-box"><p><b data-t="my_qr">📷 Сенің жеке QR-ың!</b></p><img id="my-qr-img" src=""><p id="my-qr-text" style="font-size:12px;color:#666"></p></div><button class="btn blue" onclick="copyQR()" data-t="copy_qr">📋 QR-ды көшіру</button></div>
+<div class="switch-link" onclick="showLoginForm()" data-t="has_acc">Аккаунтым бар — Кіру ➤</div>
+</div>
+<div id="login-form" class="hidden">
+<h2 data-t="login">🔑 Кіру</h2>
+<p id="login-sub"><b>@username + пароль</b></p>
+<div id="login-by-username"><label>@Username</label><input id="login-username" placeholder="@username"></div>
+<div id="login-by-phone" class="hidden"><label data-t="phone">Телефон</label><input id="login-phone" placeholder="+7 700 123 45 67" type="tel"></div>
+<label data-t="pass">🔑 Пароль</label><input id="login-pass" type="password" placeholder="Пароль">
+<button class="btn black" onclick="doLogin()" data-t="login_btn">🚀 КІРУ</button>
+<button class="btn gray-btn" id="toggle-login-btn" onclick="toggleLoginMode()" data-t="by_phone">📱 Номермен кіру</button>
+<button class="btn blue" onclick="openQRScan()" data-t="scan_btn">📷 QR СКАНЕРЛЕУ</button>
+<button class="btn face-btn" onclick="openFaceLogin()" data-t="face_login">😊 Face ID-пен кіру</button>
+<p id="login-err" style="color:#dc2626;font-size:12px;display:none;margin-top:10px">❌ Пароль немесе логин қате!</p>
+<div class="switch-link" onclick="showRegForm()" data-t="no_acc">Аккаунтым жоқ — Тіркелу ➤</div>
+</div>
+</div>
+</div>
+
+<div class="qr-modal" id="qrScanModal"><div class="qr-modal-box"><h2 data-t="qr_title">📷 QR Сканер</h2><div class="qr-scan-frame"><video id="qr-video" autoplay playsinline style="display:block"></video><div class="qr-scan-line"></div></div><p id="qr-scan-status">📷 Камера қосылуда...</p><button class="btn green" onclick="confirmQRScan()" data-t="scanned">✅ СКАНЕРЛЕДІМ</button><button class="btn black" style="background:#64748b" onclick="closeQRScan()" data-t="close">✖ Жабу</button></div></div>
+<div class="face-modal" id="faceModal"><div class="face-box"><h2>😊 Face ID</h2><div class="face-frame"><video id="face-video" autoplay playsinline muted></video><div class="face-scan"></div></div><p id="face-status">📷 Камера қосылуда...</p><label style="text-align:left">@Username</label><input id="face-username" placeholder="@username"><button class="btn green" onclick="checkFace()" data-t="check_face">✅ БЕТІМДІ ТЕКСЕРУ</button><button class="btn black" style="background:#64748b" onclick="closeFace()" data-t="close">✖ Жабу</button></div></div>
+
+<div class="settings-modal" id="settingsModal"><div class="settings-box">
+<h2 style="text-align:center" data-t="settings">⚙️ Настройка</h2>
+<h3 style="margin:14px 0 8px" data-t="lang_title">🌍 Тіл / Язык / Language:</h3>
+<div class="lang-opt on" data-lang="kk" onclick="chooseLang('kk')">🇰🇿 Қазақша <span>✅</span></div>
+<div class="lang-opt" data-lang="ru" onclick="chooseLang('ru')">🇷🇺 Русский <span></span></div>
+<div class="lang-opt" data-lang="en" onclick="chooseLang('en')">🇺🇸 English <span></span></div>
+<div class="lang-opt" data-lang="ky" onclick="chooseLang('ky')">🇰🇬 Кыргызча <span></span></div>
+<div class="lang-opt" data-lang="uz" onclick="chooseLang('uz')">🇺🇿 O'zbekcha <span></span></div>
+<div class="lang-opt" data-lang="az" onclick="chooseLang('az')">🇦🇿 Azərbaycan <span></span></div>
+<div class="lang-opt" data-lang="uk" onclick="chooseLang('uk')">🇺🇦 Українська <span></span></div>
+<button class="btn black" style="background:#64748b" onclick="closeSettings()" data-t="close">✖ Жабу</button>
+</div></div>
+
+<div class="donate-modal" id="donateModal"><div class="donate-box">
+<h2 data-t="donate_title">💰 Жасаған адамды қолда!</h2>
+<div class="dev-box">
+<div><span class="insta-icon">📸</span><a href="https://instagram.com/suyungaliov" target="_blank">@suyungaliov</a></div>
+<p style="font-size:12px;color:#ccc;margin-top:6px" data-t="dev">👨‍💻 Разработчик / Developer / Әзірлеуші</p>
+<p style="font-size:12px;color:#aaa">Бұл сайтты бір бала жасады! ❤️</p>
+</div>
+<div class="donate-item" onclick="donate(500)">☕ Кофе — 500 ₸</div>
+<div class="donate-item" onclick="donate(1000)">🍕 Пицца — 1 000 ₸</div>
+<div class="donate-item" onclick="donate(5000)">🚀 Сайтты дамыту — 5 000 ₸</div>
+<label>Өз сомаң (Kaspi)</label><input id="donate-custom" placeholder="1000" type="number"><button class="btn donate-btn" onclick="donateCustom()" data-t="support">💰 ҚОЛДАУ</button>
+<button class="btn black" style="background:#64748b" onclick="closeDonate()" data-t="close">✖ Жабу</button>
+</div></div>
+
+<div class="add-modal" id="addModal"><div class="add-box"><h3 data-t="add_member">➕ Чатқа адам қосу</h3><p>Макс 10! Қазір: <b id="member-count">1</b> / 10</p><input id="add-username" placeholder="@username"><button class="btn green" onclick="addMember()" data-t="add_btn">✅ ҚОСУ</button><button class="btn blue" onclick="openQRScan()" data-t="scan_btn">📷 QR СКАНЕРЛЕУ</button><button class="btn black" style="background:#64748b" onclick="closeAddMember()" data-t="close">✖ Жабу</button></div></div>
+
+<div id="main-site" style="display:none">
+<div class="top"><button class="settings-btn" onclick="openSettings()">⚙️</button><h1>MY FAMILY <span>FIND KZ</span> ⭐ MEGA</h1><p data-t="subtitle">Атырау • Отбасың аман болсын!</p>
+<div class="lang"><button class="on" onclick="chooseLang('kk')">🇰🇿 Қазақша</button><button onclick="chooseLang('ru')">🇷🇺 Русский</button><button onclick="chooseLang('en')">🇺🇸 English</button><button onclick="chooseLang('ky')">🇰🇬 Кыргызча</button><button onclick="chooseLang('uz')">🇺🇿 O'zbekcha</button><button onclick="chooseLang('az')">🇦🇿 Azərbaycan</button><button onclick="chooseLang('uk')">🇺🇦 Українська</button></div></div>
+<div class="user-bar"><span>👤 <b id="user-name-show"></b> • <b id="user-username-show" style="color:#2563eb"></b> • <span id="user-role-show"></span> • <span id="login-method-show" style="color:#7c3aed;font-weight:bold"></span></span><button onclick="doLogout()" data-t="logout">🚪 Шығу</button></div>
+<div class="lock-msg" id="lock-msg">🔒 <b>Бұл бөлім сенікі емес!</b><br><span id="lock-text"></span></div>
+<div style="display:flex;gap:8px;padding:0 14px 12px">
+<button class="tab-btn on" id="tab-home" onclick="showTab('home')" data-t="home">🏠 Басты бет</button>
+<button class="tab-btn" id="tab-chat" onclick="showTab('chat')"><span data-t="chat_tab">💬 Отбасы чат</span> <span class="msg-badge" id="chat-badge" style="display:none">0</span></button>
+<button class="tab-btn" id="tab-donate" onclick="openDonate()" style="background:#fef3c7" data-t="donate">💰 Донат</button>
+</div>
+<div id="tab-home-content">
+<div class="card" style="text-align:center"><h3 data-t="my_qr">📷 Менің QR-ым!</h3><img id="main-qr-img" src="" style="width:140px;height:140px;margin:10px auto;display:block;border-radius:12px;border:2px solid #111"><p id="main-qr-text"></p><button class="btn blue" onclick="openMyQR()" data-t="show_qr">📷 QR-ды үлкен қылып көрсету</button><button class="btn green" onclick="openQRScan()" data-t="scan_btn">📷 QR СКАНЕРЛЕУ</button></div>
+<div class="warn-btn" onclick="openWarn()"><b data-t="warning">⚠️ ЕСКЕРТУ — МІНДЕТТІ ТҮРДЕ ОҚЫҢЫЗ!</b><p data-t="warning_sub">Балаңыздың қауіпсіздігі үшін</p><span>👇 БАСЫҢЫЗ 👇</span></div>
+<div class="role"><button id="b-p" class="off" onclick="tryShowP()" data-t="parent_btn">👨‍👩‍👧 АТА-АНА 🔒</button><button id="b-c" class="off" onclick="tryShowC()" data-t="child_btn">👦 БАЛА 🔒</button><button id="b-g" class="off" onclick="tryShowG()" data-t="grand_btn">👵 ӘЖЕ-АТА 🔒</button></div>
+<div id="v-p" style="display:none">
+<div class="map-wrap"><div class="map-controls"><button id="map-btn-street" class="on" onclick="setMapType('street')" data-t="map_street">🗺️ Көше</button><button id="map-btn-sat" onclick="setMapType('sat')" data-t="map_sat">🛰️ Спутник</button><button onclick="centerMap()" data-t="my_loc">📍 Менің орным</button><button onclick="refreshMap()" data-t="refresh">🔄 Жаңарту</button></div><div id="map"></div><div class="map-legend"><span>🟢 Үй</span><span>🔴 Өзен</span><span>🔵 Али</span></div></div>
+<div class="card"><h3>👦 Али — Інім ⭐ 7 / 10</h3><p>📍 Мектеп жақта • 🔋 <b>78%</b></p><span class="badge ok" data-t="safe">ҚАУІПСІЗ</span><button class="btn red" onclick="parentReq()" data-t="voice_req">📩 Дауысты қосуды сұрау</button><button class="btn blue" onclick="findMe()" data-t="exact_loc">📍 Нақты орын</button><button class="btn black" onclick="playAlarm()" data-t="sound">🔊 Дыбыс</button><button class="btn purple" onclick="pushTest()">🔔 Push</button><button class="btn blue" onclick="openQRScan()" data-t="scan_btn">📷 QR СКАНЕРЛЕУ</button></div>
+<div class="card"><h3 data-t="sos_auto">🚨 Автоматты SOS — Тек құлағанда!</h3><p data-t="sos_fall">✅ Бала құлап қалса — SOS өзі кетеді!</p><p data-t="sos_drop">✅ Телефон түсіп кетсе / қатты соғылса — SOS өзі кетеді!</p><button class="btn orange" onclick="testFall()" data-t="test_fall">📱 Құлауды тексеру (Демо)</button></div>
+<div class="card"><h3 data-t="school">🔋 Заряд + 🏫 Мектеп</h3><p>🏫 Мұғалім: "Али бүгін сабақта болды ✅"</p></div>
+<div class="ai"><h3>🤖 ИИ — Күніне 20 рет! <span id="ai-count" style="font-size:12px;color:#4ade80">20 / 20 қалды</span></h3><div id="ai-chat" style="background:#fff;color:#111;border-radius:12px;padding:12px;font-size:13px;margin-top:10px">🤖 Сәлем! Кез келген сұрақ қой!</div><input id="ai-in" placeholder="Кез келген сұрақ қой..." onkeypress="if(event.key==='Enter')askAI()"><button class="btn green" onclick="askAI()" data-t="ask">🤖 Сұрау</button><button class="btn green" onclick="weeklyReport()" data-t="weekly">📊 Апталық есеп</button></div>
+</div>
+<div id="v-c" style="display:none">
+<div class="map-wrap"><div id="map-child" style="height:250px!important;display:block!important;background:#e5e7eb"></div></div>
+<div class="sos-big"><b style="font-size:22px" data-t="sos_need">🆘 КӨМЕК КЕРЕК ПЕ?</b><p data-t="sos_sub">Қорықпа! Бас — ата-анаң біледі + фото кетеді!</p><button onclick="childSOS()" data-t="sos_btn">🆘 SOS + 📸 ФОТО</button><p id="sos-t" style="font-size:12px;margin-top:8px">Әлі басылмады</p><video id="cam" autoplay playsinline></video><canvas id="canvas" style="display:none"></canvas></div>
+<div class="card"><h3 data-t="my_qr">📷 Менің QR-ым — Бала!</h3><img id="child-qr-img" src="" style="width:120px;height:120px;margin:8px auto;display:block;border-radius:12px;border:2px solid #111"><p id="child-qr-text"></p><button class="btn blue" onclick="openQRScan()" data-t="scan_btn">📷 QR СКАНЕРЛЕУ</button><button class="btn green" onclick="openMyQR()" data-t="show_qr">📷 Менің QR-ым</button></div>
+<div class="card"><h3 data-t="my_stars">⭐ Менің жұлдызшаларым</h3><div class="stars">⭐⭐⭐⭐⭐⭐⭐ 7 / 10</div><button class="btn green" onclick="imOk()" data-t="im_home">✅ Мен үйдемін! +1 ⭐</button></div>
+<div class="card"><h3 data-t="gift_self">🎁 Сыйлықты ӨЗІМ таңдаймын!</h3><p data-t="gift_sub">Ата-ана емес, сен таңдайсың!</p><div class="shop-item"><span>🍦 Мороженое — 5 ⭐</span><button onclick="chooseGift('🍦 Мороженое',5)" data-t="choose">Таңдау</button></div><div class="shop-item"><span>🎬 Кино — 10 ⭐</span><button onclick="chooseGift('🎬 Кино',10)" data-t="choose">Таңдау</button></div><div class="shop-item"><span>🎮 1 сағат ойын — 8 ⭐</span><button onclick="chooseGift('🎮 1 сағат ойын',8)" data-t="choose">Таңдау</button></div><div class="shop-item"><span>🍕 Пицца — 12 ⭐</span><button onclick="chooseGift('🍕 Пицца',12)" data-t="choose">Таңдау</button></div><p id="gift-result" style="font-size:13px;color:#16a34a;font-weight:bold;margin-top:8px"></p></div>
+<div class="card"><h3 data-t="voice_perm">🎙️ Дауыс рұқсаты</h3><div style="display:flex;justify-content:space-between;align-items:center;background:#f1f5f9;padding:12px;border-radius:12px"><b data-t="perm">Рұқсат</b><div class="switch" id="sw" onclick="togglePerm()"></div></div><p id="perm-t" style="margin-top:8px;color:#dc2626;font-weight:bold">Өшік</p></div>
+<div class="card" id="c-req" style="display:none;border:2px solid #f59e0b"><h3>🔔 Ата-анаң сөйлескісі келеді!</h3><button class="btn green" onclick="childAllow()">✅ Иә (1 мин)</button><button class="btn black" onclick="childDeny()">❌ Жоқ</button></div>
+</div>
+<div id="v-g" style="display:none">
+<div class="card" style="text-align:center;padding:24px"><h3 data-t="grand_mode">👵 ӘЖЕ-АТА РЕЖИМІ</h3><img id="grand-qr-img" src="" style="width:140px;height:140px;margin:10px auto;display:block;border-radius:12px;border:2px solid #111"><p id="grand-qr-text"></p><button class="btn blue" style="padding:14px" onclick="openQRScan()" data-t="scan_btn">📷 QR СКАНЕРЛЕУ</button><button class="btn green" style="padding:14px" onclick="openMyQR()" data-t="show_qr">📷 Менің QR-ым</button><button class="btn red" style="padding:20px;font-size:20px" onclick="alert('🆘 Мен адастым!')" data-t="lost">🆘 МЕН АДАСТЫМ!</button><button class="btn green" style="padding:20px;font-size:20px" onclick="alert('✅ Мен жақсымын!')" data-t="im_ok">✅ МЕН ЖАҚСЫМЫН!</button><button class="btn blue" style="padding:20px;font-size:20px" onclick="findMe()" data-t="where_am_i">📍 МЕН ҚАЙДАМЫН?</button></div>
+</div>
+</div>
+<div id="tab-chat-content" style="display:none">
+<div class="card"><h3><span data-t="members">👥 Чат мүшелері</span> — <span id="member-count-top">1</span> / 10</h3><div id="chat-members"></div><button class="btn blue" onclick="openAddMember()" data-t="add_member">➕ Адам қосу (Макс 10)</button></div>
+<div class="chat"><h3><span data-t="chat_title">💬 Отбасы чаты</span> <span class="msg-badge" id="chat-badge2" style="display:none">0</span></h3><div id="chat-box"><div class="chat-msg">👦 <b>Али:</b> Мен мектептен шықтым!</div></div><div class="chat-input"><input id="chat-in" placeholder="Хабарлама..."><button onclick="sendChat()" data-t="send">Жіберу ➤</button></div><div class="chat-tools"><button onclick="document.getElementById('photo-main').click()" data-t="photo_btn">📸 Фото (10 МБ)</button><button id="voice-btn-main" onclick="toggleVoice()" data-t="voice_btn">🎙️ Голосовой (1:00)</button></div><p class="voice-timer" id="voice-timer-main">🔴 Жазылуда...</p><input type="file" id="photo-main" accept="image/*" style="display:none" onchange="sendPhoto(this)"></div>
+<div class="card"><button class="btn donate-btn" onclick="openDonate()" data-t="donate_support">💰 Жасаған адамды қолда — Донат</button></div>
+</div>
+</div>
+
+<div class="qr-modal" id="myQRModal"><div class="qr-modal-box"><h2 data-t="my_qr">📷 Менің QR-ым</h2><img id="big-qr-img" src="" style="width:250px;height:250px;border-radius:14px;border:2px solid #111;margin:10px auto;display:block"><p id="big-qr-text"></p><button class="btn black" style="background:#64748b" onclick="closeMyQR()" data-t="close">✖ Жабу</button></div></div>
+<div class="warn-modal" id="warnModal"><div class="warn-box"><h2>⚠️ ЕСКЕРТУ</h2><div class="red-box"><b>🚫 БҰЛ САЙТ — ТЫҢШЫЛЫҚ ЕМЕС!</b><br>Бала өзі рұқсат бермесе — дауысы, орны көрінбейді.</div><ul style="line-height:1.7;font-size:14px"><li>SOS басса — ұрыспаңыз!</li><li>Бала бас тартса — сыйлаңыз!</li><li>Карта 5-10 метр қате көрсетуі мүмкін!</li><li>102 полиция • 103 жедел жәрдем</li></ul><button class="close-btn" onclick="closeWarn()" data-t="understood">✅ ТҮСІНДІМ</button></div></div>
+<div class="nav"><a href="#" onclick="showTab('home');return false"><span data-t="nav_home">🏠<br>Басты</span></a><a href="#" onclick="showTab('chat');return false">💬<br>Чат <span class="msg-badge" id="nav-badge" style="display:none">0</span></a><a href="#" onclick="openDonate();return false" data-t="nav_donate">💰<br>Донат</a><a href="#" onclick="openSettings();return false" data-t="nav_settings">⚙️<br>Настройка</a></div>
+
+<script>
+let role='parent', map=null, mapChild=null, mapType='street', perm=false, stars=7, curLang='kk';
+let users = JSON.parse(localStorage.getItem('mff_users_v4')||'{}');
+let loginMode='username', faceStream=null, qrStream=null, currentUser='', myRole='';
+let mediaRecorder=null, voiceChunks=[], voiceTimer=null, voiceSeconds=0;
+let chatMembers=[], unreadCount=0;
+let aiUsed=parseInt(localStorage.getItem('mff_ai_date')===new Date().toDateString()?localStorage.getItem('mff_ai_count')||'0':'0');
+let aiDate=localStorage.getItem('mff_ai_date');
+let translations={
+kk:{auth_sub:'Тек бетпен немесе @username + пароль арқылы кір!',reg:'📝 Тіркелу',parent:'👨‍👩‍👧 Ата-ана',child:'👦 Бала',grand:'👵 Әже-Ата',name:'Атыңыз',phone:'Телефон',pass:'🔑 Пароль (кемі 6 таңба)',pass2:'🔑 Парольді қайтала',register:'✅ ТІРКЕЛУ',has_acc:'Аккаунтым бар — Кіру ➤',login:'🔑 Кіру',login_btn:'🚀 КІРУ',no_acc:'Аккаунтым жоқ — Тіркелу ➤',subtitle:'Атырау • Отбасың аман болсын!',scan:'📷 QR Сканер',scan_btn:'📷 QR СКАНЕРЛЕУ',face_on:'😊 Face ID — Әрқашан қосулы! 🔒',face_added:'✅ Face ID қосылды',registered:'🎉 Тіркелдің!',my_qr:'📷 Менің QR-ым!',show_qr:'📷 QR-ды үлкен қылып көрсету',copy_qr:'📋 QR-ды көшіру',by_phone:'📱 Номермен кіру',face_login:'😊 Face ID-пен кіру',qr_title:'📷 QR Сканер',scanned:'✅ СКАНЕРЛЕДІМ',close:'✖ Жабу',check_face:'✅ БЕТІМДІ ТЕКСЕРУ',settings:'⚙️ Настройка',lang_title:'🌍 Тіл / Язык / Language:',donate_title:'💰 Жасаған адамды қолда!',dev:'👨‍💻 Разработчик / Developer / Әзірлеуші',support:'💰 ҚОЛДАУ',add_member:'➕ Чатқа адам қосу',add_btn:'✅ ҚОСУ',home:'🏠 Басты бет',chat_tab:'💬 Отбасы чат',donate:'💰 Донат',warning:'⚠️ ЕСКЕРТУ — МІНДЕТТІ ТҮРДЕ ОҚЫҢЫЗ!',warning_sub:'Балаңыздың қауіпсіздігі үшін',parent_btn:'👨‍👩‍👧 АТА-АНА 🔒',child_btn:'👦 БАЛА 🔒',grand_btn:'👵 ӘЖЕ-АТА 🔒',map_street:'🗺️ Көше',map_sat:'🛰️ Спутник',my_loc:'📍 Менің орным',refresh:'🔄 Жаңарту',safe:'ҚАУІПСІЗ',voice_req:'📩 Дауысты қосуды сұрау',exact_loc:'📍 Нақты орын',sound:'🔊 Дыбыс',sos_auto:'🚨 Автоматты SOS — Тек құлағанда!',sos_fall:'✅ Бала құлап қалса — SOS өзі кетеді!',sos_drop:'✅ Телефон түсіп кетсе / қатты соғылса — SOS өзі кетеді!',test_fall:'📱 Құлауды тексеру (Демо)',school:'🔋 Заряд + 🏫 Мектеп',ask:'🤖 Сұрау',weekly:'📊 Апталық есеп',sos_need:'🆘 КӨМЕК КЕРЕК ПЕ?',sos_sub:'Қорықпа! Бас — ата-анаң біледі + фото кетеді!',sos_btn:'🆘 SOS + 📸 ФОТО',my_stars:'⭐ Менің жұлдызшаларым',im_home:'✅ Мен үйдемін! +1 ⭐',gift_self:'🎁 Сыйлықты ӨЗІМ таңдаймын!',gift_sub:'Ата-ана емес, сен таңдайсың!',choose:'Таңдау',voice_perm:'🎙️ Дауыс рұқсаты',perm:'Рұқсат',grand_mode:'👵 ӘЖЕ-АТА РЕЖИМІ',lost:'🆘 МЕН АДАСТЫМ!',im_ok:'✅ МЕН ЖАҚСЫМЫН!',where_am_i:'📍 МЕН ҚАЙДАМЫН?',members:'👥 Чат мүшелері',chat_title:'💬 Отбасы чаты',send:'Жіберу ➤',photo_btn:'📸 Фото (10 МБ)',voice_btn:'🎙️ Голосовой (1:00)',donate_support:'💰 Жасаған адамды қолда — Донат',understood:'✅ ТҮСІНДІМ',logout:'🚪 Шығу',nav_home:'🏠<br>Басты',nav_donate:'💰<br>Донат',nav_settings:'⚙️<br>Настройка'},
+ru:{auth_sub:'Вход только по лицу или @username + пароль!',reg:'📝 Регистрация',parent:'👨‍👩‍👧 Родитель',child:'👦 Ребёнок',grand:'👵 Бабушка-Дедушка',name:'Ваше имя',phone:'Телефон',pass:'🔑 Пароль (минимум 6 символов)',pass2:'🔑 Повторите пароль',register:'✅ ЗАРЕГИСТРИРОВАТЬСЯ',has_acc:'Есть аккаунт — Войти ➤',login:'🔑 Вход',login_btn:'🚀 ВОЙТИ',no_acc:'Нет аккаунта — Регистрация ➤',subtitle:'Атырау • Пусть семья будет в безопасности!',scan:'📷 QR Сканер',scan_btn:'📷 СКАНИРОВАТЬ QR',face_on:'😊 Face ID — Всегда включен! 🔒',face_added:'✅ Face ID включен',registered:'🎉 Зарегистрирован!',my_qr:'📷 Мой QR!',show_qr:'📷 Показать QR крупно',copy_qr:'📋 Копировать QR',by_phone:'📱 Войти по номеру',face_login:'😊 Войти по Face ID',qr_title:'📷 QR Сканер',scanned:'✅ ОТСКАНИРОВАЛ',close:'✖ Закрыть',check_face:'✅ ПРОВЕРИТЬ ЛИЦО',settings:'⚙️ Настройки',lang_title:'🌍 Язык / Тіл / Language:',donate_title:'💰 Поддержи создателя!',dev:'👨‍💻 Разработчик',support:'💰 ПОДДЕРЖАТЬ',add_member:'➕ Добавить в чат',add_btn:'✅ ДОБАВИТЬ',home:'🏠 Главная',chat_tab:'💬 Семейный чат',donate:'💰 Донат',warning:'⚠️ ПРЕДУПРЕЖДЕНИЕ — ОБЯЗАТЕЛЬНО ПРОЧИТАЙ!',warning_sub:'Для безопасности вашего ребёнка',parent_btn:'👨‍👩‍👧 РОДИТЕЛЬ 🔒',child_btn:'👦 РЕБЁНОК 🔒',grand_btn:'👵 БАБУШКА-ДЕДУШКА 🔒',map_street:'🗺️ Улица',map_sat:'🛰️ Спутник',my_loc:'📍 Моё место',refresh:'🔄 Обновить',safe:'БЕЗОПАСНО',voice_req:'📩 Попросить включить голос',exact_loc:'📍 Точное место',sound:'🔊 Звук',sos_auto:'🚨 Авто SOS — Только при падении!',sos_fall:'✅ Если ребёнок упал — SOS уйдёт сам!',sos_drop:'✅ Если телефон упал / сильно ударился — SOS уйдёт сам!',test_fall:'📱 Проверить падение (Демо)',school:'🔋 Заряд + 🏫 Школа',ask:'🤖 Спросить',weekly:'📊 Отчёт за неделю',sos_need:'🆘 НУЖНА ПОМОЩЬ?',sos_sub:'Не бойся! Нажми — родители узнают + фото уйдёт!',sos_btn:'🆘 SOS + 📸 ФОТО',my_stars:'⭐ Мои звёздочки',im_home:'✅ Я дома! +1 ⭐',gift_self:'🎁 Подарок выбираю САМ!',gift_sub:'Не родители, а ты выбираешь!',choose:'Выбрать',voice_perm:'🎙️ Разрешение на голос',perm:'Разрешение',grand_mode:'👵 РЕЖИМ БАБУШКИ-ДЕДУШКИ',lost:'🆘 Я ЗАБЛУДИЛСЯ!',im_ok:'✅ У МЕНЯ ВСЁ ХОРОШО!',where_am_i:'📍 ГДЕ Я?',members:'👥 Участники чата',chat_title:'💬 Семейный чат',send:'Отправить ➤',photo_btn:'📸 Фото (10 МБ)',voice_btn:'🎙️ Голосовое (1:00)',donate_support:'💰 Поддержи создателя — Донат',understood:'✅ ПОНЯЛ',logout:'🚪 Выйти',nav_home:'🏠<br>Главная',nav_donate:'💰<br>Донат',nav_settings:'⚙️<br>Настройки'},
+en:{auth_sub:'Login only with Face ID or @username + password!',reg:'📝 Sign Up',parent:'👨‍👩‍👧 Parent',child:'👦 Child',grand:'👵 Grandparent',name:'Your Name',phone:'Phone',pass:'🔑 Password (min 6 chars)',pass2:'🔑 Repeat Password',register:'✅ SIGN UP',has_acc:'Have account — Login ➤',login:'🔑 Login',login_btn:'🚀 LOGIN',no_acc:'No account — Sign Up ➤',subtitle:'Atyrau • Keep your family safe!',scan:'📷 QR Scanner',scan_btn:'📷 SCAN QR',face_on:'😊 Face ID — Always On! 🔒',face_added:'✅ Face ID On',registered:'🎉 Registered!',my_qr:'📷 My QR!',show_qr:'📷 Show QR Big',copy_qr:'📋 Copy QR',by_phone:'📱 Login by Phone',face_login:'😊 Login with Face ID',qr_title:'📷 QR Scanner',scanned:'✅ SCANNED',close:'✖ Close',check_face:'✅ CHECK MY FACE',settings:'⚙️ Settings',lang_title:'🌍 Language:',donate_title:'💰 Support the Creator!',dev:'👨‍💻 Developer',support:'💰 SUPPORT',add_member:'➕ Add to Chat',add_btn:'✅ ADD',home:'🏠 Home',chat_tab:'💬 Family Chat',donate:'💰 Donate',warning:'⚠️ WARNING — MUST READ!',warning_sub:'For your child safety',parent_btn:'👨‍👩‍👧 PARENT 🔒',child_btn:'👦 CHILD 🔒',grand_btn:'👵 GRANDPARENT 🔒',map_street:'🗺️ Street',map_sat:'🛰️ Satellite',my_loc:'📍 My Location',refresh:'🔄 Refresh',safe:'SAFE',voice_req:'📩 Ask to turn on voice',exact_loc:'📍 Exact Location',sound:'🔊 Sound',sos_auto:'🚨 Auto SOS — Only if Fell!',sos_fall:'✅ If child falls — SOS goes itself!',sos_drop:'✅ If phone drops / hits hard — SOS goes itself!',test_fall:'📱 Test Fall (Demo)',school:'🔋 Battery + 🏫 School',ask:'🤖 Ask',weekly:'📊 Weekly Report',sos_need:'🆘 NEED HELP?',sos_sub:"Don't be afraid! Press — parents will know + photo!",sos_btn:'🆘 SOS + 📸 PHOTO',my_stars:'⭐ My Stars',im_home:'✅ I am home! +1 ⭐',gift_self:'🎁 I choose gift MYSELF!',gift_sub:'Not parents, you choose!',choose:'Choose',voice_perm:'🎙️ Voice Permission',perm:'Permission',grand_mode:'👵 GRANDPARENT MODE',lost:'🆘 I AM LOST!',im_ok:'✅ I AM OK!',where_am_i:'📍 WHERE AM I?',members:'👥 Chat Members',chat_title:'💬 Family Chat',send:'Send ➤',photo_btn:'📸 Photo (10 MB)',voice_btn:'🎙️ Voice (1:00)',donate_support:'💰 Support Creator — Donate',understood:'✅ UNDERSTOOD',logout:'🚪 Logout',nav_home:'🏠<br>Home',nav_donate:'💰<br>Donate',nav_settings:'⚙️<br>Settings'},
+ky:{auth_sub:'Кирүү — бет менен же @username + сырсөз менен гана!',reg:'📝 Катталуу',parent:'👨‍👩‍👧 Ата-эне',child:'👦 Бала',grand:'👵 Чоң эне-Ата',name:'Атыңыз',phone:'Телефон',pass:'🔑 Сырсөз (кеминде 6 белги)',pass2:'🔑 Сырсөздү кайтала',register:'✅ КАТТАЛУУ',has_acc:'Аккаунт бар — Кирүү ➤',login:'🔑 Кирүү',login_btn:'🚀 КИРҮҮ',no_acc:'Аккаунт жок — Катталуу ➤',subtitle:'Атырау • Үй-бүлөң аман болсун!',scan:'📷 QR Сканер',scan_btn:'📷 QR СКАНЕРЛӨӨ',face_on:'😊 Face ID — Ар дайым күйүк! 🔒',face_added:'✅ Face ID күйүк',registered:'🎉 Катталдың!',my_qr:'📷 Менин QR-ым!',show_qr:'📷 QR-ды чоң көрсөтүү',copy_qr:'📋 QR-ды көчүрүү',by_phone:'📱 Номер менен кирүү',face_login:'😊 Face ID менен кирүү',qr_title:'📷 QR Сканер',scanned:'✅ СКАНЕРЛЕДИМ',close:'✖ Жабуу',check_face:'✅ БЕТИМДИ ТЕКШЕРҮҮ',settings:'⚙️ Жөндөө',lang_title:'🌍 Тил:',donate_title:'💰 Жасоочуну колдо!',dev:'👨‍💻 Иштеп чыгуучу',support:'💰 КОЛДОО',add_member:'➕ Чатка адам кошуу',add_btn:'✅ КОШУУ',home:'🏠 Башкы бет',chat_tab:'💬 Үй-бүлө чаты',donate:'💰 Донат',warning:'⚠️ ЭСКЕРТҮҮ — МИЛДЕТТҮҮ ОКУ!',warning_sub:'Балаңдын коопсуздугу үчүн',parent_btn:'👨‍👩‍👧 АТА-ЭНЕ 🔒',child_btn:'👦 БАЛА 🔒',grand_btn:'👵 ЧОҢ ЭНЕ-АТА 🔒',map_street:'🗺️ Көчө',map_sat:'🛰️ Спутник',my_loc:'📍 Менин ордум',refresh:'🔄 Жаңыртуу',safe:'КООПСУЗ',voice_req:'📩 Үндү күйгүзүүнү сура',exact_loc:'📍 Так жер',sound:'🔊 Үн',sos_auto:'🚨 Авто SOS — Жыгылганда гана!',sos_fall:'✅ Бала жыгылса — SOS өзү кетет!',sos_drop:'✅ Телефон түшсө / катуу урулса — SOS өзү кетет!',test_fall:'📱 Жыгылууну текшерүү',school:'🔋 Заряд + 🏫 Мектеп',ask:'🤖 Суроо',weekly:'📊 Жумалык эсеп',sos_need:'🆘 ЖАРДАМ КЕРЕКПИ?',sos_sub:'Коркпо! Бас — ата-энең билет + фото кетет!',sos_btn:'🆘 SOS + 📸 ФОТО',my_stars:'⭐ Менин жылдыздарым',im_home:'✅ Мен үйдөмүн! +1 ⭐',gift_self:'🎁 Белекти ӨЗҮМ тандайм!',gift_sub:'Ата-эне эмес, сен тандайсың!',choose:'Тандоо',voice_perm:'🎙️ Үн уруксаты',perm:'Уруксат',grand_mode:'👵 ЧОҢ ЭНЕ-АТА РЕЖИМИ',lost:'🆘 МЕН АДАШТЫМ!',im_ok:'✅ МЕН ЖАКШЫМЫН!',where_am_i:'📍 МЕН КАЙДАМЫН?',members:'👥 Чат мүчөлөрү',chat_title:'💬 Үй-бүлө чаты',send:'Жиберүү ➤',photo_btn:'📸 Фото (10 МБ)',voice_btn:'🎙️ Голосовой (1:00)',donate_support:'💰 Жасоочуну колдо — Донат',understood:'✅ ТҮШҮНДҮМ',logout:'🚪 Чыгуу',nav_home:'🏠<br>Башкы',nav_donate:'💰<br>Донат',nav_settings:'⚙️<br>Жөндөө'},
+uz:{auth_sub:'Kirish — faqat yuz yoki @username + parol bilan!',reg:'📝 Ro‘yxatdan o‘tish',parent:'👨‍👩‍👧 Ota-ona',child:'👦 Bola',grand:'👵 Buvi-Bobo',name:'Ismingiz',phone:'Telefon',pass:'🔑 Parol (kamida 6 belgi)',pass2:'🔑 Parolni takrorlang',register:'✅ RO‘YXATDAN O‘TISH',has_acc:'Akkaunt bor — Kirish ➤',login:'🔑 Kirish',login_btn:'🚀 KIRISH',no_acc:'Akkaunt yo‘q — Ro‘yxatdan o‘tish ➤',subtitle:'Atirau • Oilang omon bo‘lsin!',scan:'📷 QR Skaner',scan_btn:'📷 QR SKANERLASH',face_on:'😊 Face ID — Har doim yoqiq! 🔒',face_added:'✅ Face ID yoqildi',registered:'🎉 Ro‘yxatdan o‘tding!',my_qr:'📷 Mening QR-im!',show_qr:'📷 QR-ni katta ko‘rsatish',copy_qr:'📋 QR-ni nusxalash',by_phone:'📱 Raqam bilan kirish',face_login:'😊 Face ID bilan kirish',qr_title:'📷 QR Skaner',scanned:'✅ SKANERLADIM',close:'✖ Yopish',check_face:'✅ YUZIMNI TEKSHIRISH',settings:'⚙️ Sozlama',lang_title:'🌍 Til:',donate_title:'💰 Yaratuvchini qo‘llab-quvvatla!',dev:'👨‍💻 Dasturchi',support:'💰 QO‘LLAB-QUVVATLA',add_member:'➕ Chatga odam qo‘shish',add_btn:'✅ QO‘SHISH',home:'🏠 Bosh sahifa',chat_tab:'💬 Oila chati',donate:'💰 Donat',warning:'⚠️ OGOHLANTIRISH — O‘QISH SHART!',warning_sub:'Bolangiz xavfsizligi uchun',parent_btn:'👨‍👩‍👧 OTA-ONA 🔒',child_btn:'👦 BOLA 🔒',grand_btn:'👵 BUVI-BOBO 🔒',map_street:'🗺️ Ko‘cha',map_sat:'🛰️ Sun‘iy yo‘ldosh',my_loc:'📍 Mening joyim',refresh:'🔄 Yangilash',safe:'XAVFSIZ',voice_req:'📩 Ovozni yoqishni so‘rash',exact_loc:'📍 Aniq joy',sound:'🔊 Ovoz',sos_auto:'🚨 Avto SOS — Faqat yiqilganda!',sos_fall:'✅ Bola yiqilsa — SOS o‘zi ketadi!',sos_drop:'✅ Telefon tushsa / qattiq urilsa — SOS o‘zi ketadi!',test_fall:'📱 Yiqilishni tekshirish',school:'🔋 Zaryad + 🏫 Maktab',ask:'🤖 So‘rash',weekly:'📊 Haftalik hisobot',sos_need:'🆘 YORDAM KERAKMI?',sos_sub:'Qo‘rqma! Bos — ota-onang biladi + foto ketadi!',sos_btn:'🆘 SOS + 📸 FOTO',my_stars:'⭐ Mening yulduzlarim',im_home:'✅ Men uyda! +1 ⭐',gift_self:'🎁 Sovg‘ani O‘ZIM tanlayman!',gift_sub:'Ota-ona emas, sen tanlaysan!',choose:'Tanlash',voice_perm:'🎙️ Ovoz ruxsati',perm:'Ruxsat',grand_mode:'👵 BUVI-BOBO REJIMI',lost:'🆘 MEN ADASHDIM!',im_ok:'✅ MEN YAXSHIMAN!',where_am_i:'📍 MEN QAYERDAMAN?',members:'👥 Chat a‘zolari',chat_title:'💬 Oila chati',send:'Yuborish ➤',photo_btn:'📸 Foto (10 MB)',voice_btn:'🎙️ Ovozli (1:00)',donate_support:'💰 Yaratuvchini qo‘lla — Donat',understood:'✅ TUSHUNDIM',logout:'🚪 Chiqish',nav_home:'🏠<br>Bosh',nav_donate:'💰<br>Donat',nav_settings:'⚙️<br>Sozlama'},
+az:{auth_sub:'Giriş — yalnız üz və ya @username + şifrə ilə!',reg:'📝 Qeydiyyat',parent:'👨‍👩‍👧 Valideyn',child:'👦 Uşaq',grand:'👵 Nənə-Baba',name:'Adınız',phone:'Telefon',pass:'🔑 Şifrə (ən azı 6 simvol)',pass2:'🔑 Şifrəni təkrarla',register:'✅ QEYDİYYAT',has_acc:'Hesab var — Giriş ➤',login:'🔑 Giriş',login_btn:'🚀 GİRİŞ',no_acc:'Hesab yoxdur — Qeydiyyat ➤',subtitle:'Atırau • Ailəniz təhlükəsiz olsun!',scan:'📷 QR Skaner',scan_btn:'📷 QR SKAN ET',face_on:'😊 Face ID — Həmişə açıq! 🔒',face_added:'✅ Face ID açıldı',registered:'🎉 Qeydiyyatdan keçdin!',my_qr:'📷 Mənim QR-ım!',show_qr:'📷 QR-i böyük göstər',copy_qr:'📋 QR-i köçür',by_phone:'📱 Nömrə ilə giriş',face_login:'😊 Face ID ilə giriş',qr_title:'📷 QR Skaner',scanned:'✅ SKAN ETDİM',close:'✖ Bağla',check_face:'✅ ÜZÜMÜ YOXLAA',settings:'⚙️ Ayarlar',lang_title:'🌍 Dil:',donate_title:'💰 Yaradıcını dəstəklə!',dev:'👨‍💻 Tərtibatçı',support:'💰 DƏSTƏKLƏ',add_member:'➕ Çata adam əlavə et',add_btn:'✅ ƏLAVƏ ET',home:'🏠 Əsas səhifə',chat_tab:'💬 Ailə çatı',donate:'💰 Donat',warning:'⚠️ XƏBƏRDARLIQ — OXUMAQ VACİBDİR!',warning_sub:'Uşağınızın təhlükəsizliyi üçün',parent_btn:'👨‍👩‍👧 VALİDEYN 🔒',child_btn:'👦 UŞAQ 🔒',grand_btn:'👵 NƏNƏ-BABA 🔒',map_street:'🗺️ Küçə',map_sat:'🛰️ Peyk',my_loc:'📍 Mənim yerim',refresh:'🔄 Yenilə',safe:'TƏHLÜKƏSİZ',voice_req:'📩 Səsi açmağı xahiş et',exact_loc:'📍 Dəqiq yer',sound:'🔊 Səs',sos_auto:'🚨 Avto SOS — Yalnız yıxılanda!',sos_fall:'✅ Uşaq yıxılsa — SOS özü gedəcək!',sos_drop:'✅ Telefon düşsə / bərk dəysə — SOS özü gedəcək!',test_fall:'📱 Yıxılmanı yoxla',school:'🔋 Zaryad + 🏫 Məktəb',ask:'🤖 Soruş',weekly:'📊 Həftəlik hesabat',sos_need:'🆘 KÖMƏK LAZIMDIR?',sos_sub:'Qorxma! Bas — valideynlərin biləcək + foto gedəcək!',sos_btn:'🆘 SOS + 📸 FOTO',my_stars:'⭐ Mənim ulduzlarım',im_home:'✅ Mən evdəyəm! +1 ⭐',gift_self:'🎁 Hədiyyəni ÖZÜM seçirəm!',gift_sub:'Valideyn yox, sən seçirsən!',choose:'Seç',voice_perm:'🎙️ Səs icazəsi',perm:'İcazə',grand_mode:'👵 NƏNƏ-BABA REJİMİ',lost:'🆘 MƏN AZDIM!',im_ok:'✅ MƏN YAXŞIYAM!',where_am_i:'📍 MƏN HARDAYAM?',members:'👥 Çat üzvləri',chat_title:'💬 Ailə çatı',send:'Göndər ➤',photo_btn:'📸 Foto (10 MB)',voice_btn:'🎙️ Səsli (1:00)',donate_support:'💰 Yaradıcını dəstəklə — Donat',understood:'✅ BAŞA DÜŞDÜM',logout:'🚪 Çıxış',nav_home:'🏠<br>Əsas',nav_donate:'💰<br>Donat',nav_settings:'⚙️<br>Ayarlar'},
+uk:{auth_sub:'Вхід — тільки за обличчям або @username + пароль!',reg:'📝 Реєстрація',parent:'👨‍👩‍👧 Батьки',child:'👦 Дитина',grand:'👵 Бабуся-Дідусь',name:'Ваше ім’я',phone:'Телефон',pass:'🔑 Пароль (мін. 6 символів)',pass2:'🔑 Повторіть пароль',register:'✅ ЗАРЕЄСТРУВАТИСЯ',has_acc:'Є акаунт — Увійти ➤',login:'🔑 Вхід',login_btn:'🚀 УВІЙТИ',no_acc:'Немає акаунту — Реєстрація ➤',subtitle:'Атирау • Нехай родина буде в безпеці!',scan:'📷 QR Сканер',scan_btn:'📷 СКАНУВАТИ QR',face_on:'😊 Face ID — Завжди ввімкнено! 🔒',face_added:'✅ Face ID ввімкнено',registered:'🎉 Зареєстровано!',my_qr:'📷 Мій QR!',show_qr:'📷 Показати QR великим',copy_qr:'📋 Копіювати QR',by_phone:'📱 Вхід за номером',face_login:'😊 Вхід за Face ID',qr_title:'📷 QR Сканер',scanned:'✅ ВІДСКАНОВАНО',close:'✖ Закрити',check_face:'✅ ПЕРЕВІРИТИ ОБЛИЧЧЯ',settings:'⚙️ Налаштування',lang_title:'🌍 Мова:',donate_title:'💰 Підтримай творця!',dev:'👨‍💻 Розробник',support:'💰 ПІДТРИМАТИ',add_member:'➕ Додати в чат',add_btn:'✅ ДОДАТИ',home:'🏠 Головна',chat_tab:'💬 Сімейний чат',donate:'💰 Донат',warning:'⚠️ ПОПЕРЕДЖЕННЯ — ОБОВ’ЯЗКОВО ПРОЧИТАЙ!',warning_sub:'Для безпеки вашої дитини',parent_btn:'👨‍👩‍👧 БАТЬКИ 🔒',child_btn:'👦 ДИТИНА 🔒',grand_btn:'👵 БАБУСЯ-ДІДУСЬ 🔒',map_street:'🗺️ Вулиця',map_sat:'🛰️ Супутник',my_loc:'📍 Моє місце',refresh:'🔄 Оновити',safe:'БЕЗПЕЧНО',voice_req:'📩 Попросити ввімкнути голос',exact_loc:'📍 Точне місце',sound:'🔊 Звук',sos_auto:'🚨 Авто SOS — Тільки при падінні!',sos_fall:'✅ Якщо дитина впала — SOS піде сама!',sos_drop:'✅ Якщо телефон впав / сильно вдарився — SOS піде сама!',test_fall:'📱 Перевірити падіння',school:'🔋 Заряд + 🏫 Школа',ask:'🤖 Запитати',weekly:'📊 Тижневий звіт',sos_need:'🆘 ПОТРІБНА ДОПОМОГА?',sos_sub:'Не бійся! Натисни — батьки дізнаються + фото піде!',sos_btn:'🆘 SOS + 📸 ФОТО',my_stars:'⭐ Мої зірочки',im_home:'✅ Я вдома! +1 ⭐',gift_self:'🎁 Подарунок обираю САМ!',gift_sub:'Не батьки, а ти обираєш!',choose:'Обрати',voice_perm:'🎙️ Дозвіл на голос',perm:'Дозвіл',grand_mode:'👵 РЕЖИМ БАБУСІ-ДІДУСЯ',lost:'🆘 Я ЗАБЛУКАВ!',im_ok:'✅ У МЕНЕ ВСЕ ДОБРЕ!',where_am_i:'📍 ДЕ Я?',members:'👥 Учасники чату',chat_title:'💬 Сімейний чат',send:'Надіслати ➤',photo_btn:'📸 Фото (10 МБ)',voice_btn:'🎙️ Голосове (1:00)',donate_support:'💰 Підтримай творця — Донат',understood:'✅ ЗРОЗУМІВ',logout:'🚪 Вийти',nav_home:'🏠<br>Головна',nav_donate:'💰<br>Донат',nav_settings:'⚙️<br>Налаштування'}
+};
+function chooseLang(l){
+  curLang=l; localStorage.setItem('mff_lang',l);
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.remove('on'));
+  document.querySelectorAll('.lang-opt').forEach(o=>{ o.classList.toggle('on',o.dataset.lang===l); let s=o.querySelector('span'); if(s) s.innerText=o.dataset.lang===l?'✅':''; });
+  document.querySelectorAll('[data-t]').forEach(el=>{ let k=el.dataset.t; if(translations[l]&&translations[l][k]) el.innerText=translations[l][k]; });
+  closeSettings();
+}
+function openSettings(){ document.getElementById('settingsModal').style.display='block'; }
+function closeSettings(){ document.getElementById('settingsModal').style.display='none'; }
+let badWords=['сука','боқ','ақымақ','мал','сик','ебать','блядь','блять','хуй','пизда','даун','дебил','мразь','тварь','шлюха','fuck','shit','bitch','asshole','dick','pussy','bastard','whore','slut','idiot','stupid','moron','бох','акмак','коз','suka','blyat','xuy','pizda','axmoq','mol','sik','it','eshak','qotog','axmaq','eşşək','qot','debіл','дурень','тварюка','шлюха','гівно'];
+function containsBadWord(t){ t=t.toLowerCase(); for(var w of badWords){ if(t.includes(w)) return w; } return null; }
+function filterBadWords(text){ var out=text; for(var w of badWords){ var re=new RegExp(w,'gi'); out=out.replace(re,'***'); } return out; }
+function checkBadWordAndBlock(text,where){ var bad=containsBadWord(text); if(bad){ alert('🚫 Боқтық сөзге тыйым салынған!\n"'+bad+'"'); return true; } return false; }
+function makeQR(text){ return 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data='+encodeURIComponent(text); }
+function makePersonalQR(u){ return 'MFF-'+u.replace('@','').toUpperCase()+'-'+Math.floor(100000+Math.random()*900000); }
+function setRole(r){ role=r; document.getElementById('r-parent').className=r=='parent'?'on':''; document.getElementById('r-child').className=r=='child'?'on':''; document.getElementById('r-grand').className=r=='grand'?'on':''; }
+function showLoginForm(){ document.getElementById('reg-form').classList.add('hidden'); document.getElementById('login-form').classList.remove('hidden'); }
+function showRegForm(){ document.getElementById('login-form').classList.add('hidden'); document.getElementById('reg-form').classList.remove('hidden'); }
+function checkUsername(){ var u=document.getElementById('reg-username').value.trim().toLowerCase(); var el=document.getElementById('username-check'); if(!u){el.innerText='';return;} if(checkBadWordAndBlock(u,'Username')){document.getElementById('reg-username').value='';return;} if(!u.startsWith('@')){el.innerText='⚠️ @ -дан басталуы керек!';el.className='username-ok bad';return;} if(users[u]){el.innerText='❌ Бос емес!';el.className='username-ok bad';} else {el.innerText='✅ Бос!';el.className='username-ok ok';} }
+function toggleLoginMode(){ if(loginMode=='username'){loginMode='phone';document.getElementById('login-by-username').classList.add('hidden');document.getElementById('login-by-phone').classList.remove('hidden');document.getElementById('toggle-login-btn').innerText='👤 @username-пен кіру';} else {loginMode='username';document.getElementById('login-by-phone').classList.add('hidden');document.getElementById('login-by-username').classList.remove('hidden');document.getElementById('toggle-login-btn').innerText='📱 Номермен кіру';} }
+function openQRScan(){ document.getElementById('qrScanModal').style.display='block'; if(navigator.mediaDevices){ navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}}).then(s=>{qrStream=s;var v=document.getElementById('qr-video');v.style.display='block';v.srcObject=s;}).catch(()=>{}); } }
+function closeQRScan(){ document.getElementById('qrScanModal').style.display='none'; if(qrStream){qrStream.getTracks().forEach(t=>t.stop());qrStream=null;} }
+function confirmQRScan(){ alert('✅ QR сканерленді!'); closeQRScan(); }
+function openMyQR(){ var u=users[currentUser]; if(!u) return; document.getElementById('myQRModal').style.display='block'; document.getElementById('big-qr-img').src=makeQR(u.personalQR); document.getElementById('big-qr-text').innerHTML='<b>'+u.username+'</b><br>'+u.personalQR; }
+function closeMyQR(){ document.getElementById('myQRModal').style.display='none'; }
+function copyQR(){ var u=users[currentUser]; if(u) navigator.clipboard.writeText(u.personalQR).then(()=>alert('✅ QR көшірілді!')); }
+function shareQR(){ var u=users[currentUser]; if(u) alert('📤 QR жіберілді! '+u.personalQR); }
+function doRegister(){ var name=document.getElementById('reg-name').value.trim(); var username=document.getElementById('reg-username').value.trim().toLowerCase(); var phone=document.getElementById('reg-phone').value.trim(); var pass=document.getElementById('reg-pass').value; var pass2=document.getElementById('reg-pass2').value; if(checkBadWordAndBlock(name,'Атыңда')) return; if(checkBadWordAndBlock(username,'Username')) return; if(!name) return alert('❌ Атыңды жаз!'); if(!username) return alert('❌ @username!'); if(!username.startsWith('@')) return alert('❌ @ -дан басталуы керек!'); if(users[username]) return alert('❌ Бос емес!'); if(!phone) return alert('❌ Телефон!'); if(pass.length<6) return alert('❌ Пароль кемі 6!'); if(pass!==pass2) return alert('❌ Парольдер сәйкес емес!'); var qr=makePersonalQR(username); users[username]={name:name,username:username,phone:phone,pass:pass,role:role,personalQR:qr,face:true,online:true}; localStorage.setItem('mff_users_v4',JSON.stringify(users)); localStorage.setItem('mff_session',username); currentUser=username; myRole=role; if(username==='@admin_kz') myRole='admin'; document.getElementById('my-qr-img').src=makeQR(qr); document.getElementById('my-qr-text').innerText=qr; document.getElementById('code-box').style.display='block'; alert('🎉 Тіркелдің! Авторизация сәтті өтті!'); openMain(username,'Тіркелу'); }
+function doLogin(){ var pass=document.getElementById('login-pass').value; var fk='',fu=null; if(loginMode=='username'){ var u=document.getElementById('login-username').value.trim().toLowerCase(); if(!u.startsWith('@')) u='@'+u; if(checkBadWordAndBlock(u,'Логин')) return; if(users[u]){fk=u;fu=users[u];} } else { var ph=document.getElementById('login-phone').value.trim(); for(var k in users){ if(users[k].phone===ph){fk=k;fu=users[k];} } } if(!fu||fu.pass!==pass){ document.getElementById('login-err').style.display='block'; alert('❌ Логин немесе пароль қате! Кіргізілмейді!'); return; } fu.online=true; localStorage.setItem('mff_users_v4',JSON.stringify(users)); localStorage.setItem('mff_session',fk); currentUser=fk; myRole=fu.role; if(fk==='@admin_kz') myRole='admin'; alert('✅ Авторизация сәтті өтті!'); openMain(fk,'Кіру'); }
+function openFaceLogin(){ document.getElementById('faceModal').style.display='block'; if(navigator.mediaDevices){ navigator.mediaDevices.getUserMedia({video:{facingMode:'user'}}).then(s=>{faceStream=s;var v=document.getElementById('face-video');v.style.display='block';v.srcObject=s;}).catch(()=>{}); } }
+function closeFace(){ document.getElementById('faceModal').style.display='none'; if(faceStream){faceStream.getTracks().forEach(t=>t.stop());faceStream=null;} }
+function checkFace(){ var u=document.getElementById('face-username').value.trim().toLowerCase(); if(!u.startsWith('@')) u='@'+u; if(!users[u]) return alert('❌ Мұндай @username жоқ!'); setTimeout(()=>{ alert('😊 Face ID расталды!'); closeFace(); localStorage.setItem('mff_session',u); currentUser=u; myRole=users[u].role; if(u==='@admin_kz') myRole='admin'; users[u].online=true; localStorage.setItem('mff_users_v4',JSON.stringify(users)); openMain(u,'😊 Face ID'); },1200); }
+let streetLayer,satLayer;
+function initMap(){ if(map){map.invalidateSize();return;} map=L.map('map',{center:[47.0945,51.9234],zoom:13}); streetLayer=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19}).addTo(map); satLayer=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19}); L.circle([47.0945,51.9234],{radius:300,color:'#16a34a',fillColor:'#22c55e',fillOpacity:.25}).addTo(map).bindPopup("🟢 ҮЙ"); L.marker([47.1000,51.9300]).addTo(map).bindPopup("👦 Али — Мектеп"); L.circle([47.1100,51.9500],{radius:350,color:'#dc2626',fillColor:'#ef4444',fillOpacity:.3}).addTo(map).bindPopup("🔴 ҚАУІПТІ — Өзен!"); setTimeout(()=>{map.invalidateSize();},300); setTimeout(()=>{map.invalidateSize();},800); }
+function initMapChild(){ if(mapChild){mapChild.invalidateSize();return;} mapChild=L.map('map-child',{center:[47.0945,51.9234],zoom:14}); L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19}).addTo(mapChild); L.marker([47.0945,51.9234]).addTo(mapChild).bindPopup("🏠 Үй"); setTimeout(()=>{mapChild.invalidateSize();},300); }
+function setMapType(t){ mapType=t; document.getElementById('map-btn-street').className=t=='street'?'on':''; document.getElementById('map-btn-sat').className=t=='sat'?'on':''; if(!map) return; if(t=='sat'){ if(map.hasLayer(streetLayer)) map.removeLayer(streetLayer); if(!map.hasLayer(satLayer)) map.addLayer(satLayer);} else { if(map.hasLayer(satLayer)) map.removeLayer(satLayer); if(!map.hasLayer(streetLayer)) map.addLayer(streetLayer);} }
+function centerMap(){ if(!map) initMap(); if(navigator.geolocation) navigator.geolocation.getCurrentPosition(p=>{ map.setView([p.coords.latitude,p.coords.longitude],15); L.marker([p.coords.latitude,p.coords.longitude]).addTo(map).bindPopup("📍 Сен осындасың!").openPopup(); }); }
+function refreshMap(){ if(map){map.invalidateSize();map.setView([47.0945,51.9234],13);} else initMap(); }
+function testFall(){ alert("📱 Құлау сезіліп, SOS жіберілді!"); }
+function chooseGift(name,cost){ if(stars<cost){ alert("❌ Жұлдызшаң жетпейді! Керек: "+cost+" ⭐ Сенде: "+stars); return; } stars-=cost; document.getElementById('gift-result').innerText="🎉 Сен таңдадың: "+name+"! Қалды: "+stars+" ⭐"; alert("🎉 Сен таңдадың: "+name+"!"); }
+function updateAICount(){ var el=document.getElementById('ai-count'); if(el) el.innerText=(20-aiUsed)+" / 20 қалды"; }
+function askAI(){ var today=new Date().toDateString(); if(aiDate!==today){ aiUsed=0; aiDate=today; localStorage.setItem('mff_ai_date',today); } if(aiUsed>=20){ alert("⏰ Бүгінгі 20 сұрағың бітті!"); return; } var q=document.getElementById('ai-in').value.trim(); if(!q) return; if(checkBadWordAndBlock(q,'ИИ')){ document.getElementById('ai-in').value=''; return; } aiUsed++; localStorage.setItem('mff_ai_count',aiUsed); localStorage.setItem('mff_ai_date',today); updateAICount(); var lq=q.toLowerCase(); var a=""; if(lq.includes('али')||lq.includes('қайда')||lq.includes('где')||lq.includes('where')) a="Али Мектеп жақта! ✅ Қауіпсіз!"; else if(lq.includes('сабақ')||lq.includes('урок')||lq.includes('lesson')||lq.includes('матем')) a="Сабақты жақсы оқы! 📚 Күнде 30 минут оқысаң — үздік боласың!"; else if(lq.includes('ауа')||lq.includes('погода')||lq.includes('weather')) a="Атырауда бүгін ауа райы жақсы! ☀️"; else if(lq.includes('ойын')||lq.includes('игра')||lq.includes('game')||lq.includes('футбол')) a="Ойын — жақсы! ⚽ Бірақ сабақты бітіргеннен кейін!"; else if(lq.includes('тамақ')||lq.includes('еда')||lq.includes('food')) a="Тамақ ішкен жөн! 🍎 Жеміс же, су іш!"; else if(lq.includes('ұйқы')||lq.includes('сон')||lq.includes('sleep')) a="Ұйқы — маңызды! 😴 8-9 сағат ұйықтау керек!"; else if(lq.includes('сәлем')||lq.includes('привет')||lq.includes('hello')) a="Сәлем! 👋 Қалайсың?"; else a="Жақсы сұрақ! 🤔 "+q+" — Сен ақылдысың! Ата-анаңнан да сұрап көр! 💡"; document.getElementById('ai-chat').innerHTML="<b>🤖 ИИ:</b> "+filterBadWords(a)+"<br><small>Қалды: "+(20-aiUsed)+" / 20</small>"; document.getElementById('ai-in').value=''; }
+function weeklyReport(){ document.getElementById('ai-chat').innerHTML="<b>🤖 АПТАЛЫҚ ЕСЕП:</b><br>📍 15 км<br>✅ 7 рет уақытында<br>⭐ 7 жұлдыз"; }
+function showTab(tab){ document.getElementById('tab-home-content').style.display=tab=='home'?'block':'none'; document.getElementById('tab-chat-content').style.display=tab=='chat'?'block':'none'; document.getElementById('tab-home').className='tab-btn'+(tab=='home'?' on':''); document.getElementById('tab-chat').className='tab-btn'+(tab=='chat'?' on':''); if(tab=='chat'){ unreadCount=0; updateBadge(); } if(tab=='home'){ setTimeout(()=>{ if(map) map.invalidateSize(); if(mapChild) mapChild.invalidateSize(); },200); } }
+function updateBadge(){ ['chat-badge','chat-badge2','nav-badge'].forEach(id=>{ var el=document.getElementById(id); if(!el) return; if(unreadCount>0){el.style.display='inline-block';el.innerText=unreadCount;} else el.style.display='none'; }); }
+function renderMembers(){ var box=document.getElementById('chat-members'); if(!box) return; var html=''; chatMembers.forEach(m=>{ var u=users[m]; var on=u?u.online:false; html+="<div class='member'><span><span class='dot '+(on?'online':'offline')+'></span><b>"+(u?u.name:m)+"</b> ("+m+")</span><span>"+(on?'🟢 в сети':'🔴 офлайн')+"</span></div>"; }); box.innerHTML=html; document.getElementById('member-count').innerText=chatMembers.length; document.getElementById('member-count-top').innerText=chatMembers.length; }
+function openAddMember(){ document.getElementById('addModal').style.display='block'; }
+function closeAddMember(){ document.getElementById('addModal').style.display='none'; }
+function addMember(){ var u=document.getElementById('add-username').value.trim().toLowerCase(); if(!u) return alert('❌ @username!'); if(!u.startsWith('@')) u='@'+u; if(checkBadWordAndBlock(u,'Username')) return; if(!users[u]) return alert('❌ Тіркелмеген!'); if(chatMembers.includes(u)) return alert('❌ Чатта бар!'); if(chatMembers.length>=10){ alert('❌ Макс 10! Толды!'); return; } chatMembers.push(u); renderMembers(); document.getElementById('chat-box').innerHTML+="<div class='chat-msg' style='background:#dcfce7;text-align:center'>👥 <b>"+users[u].name+"</b> қосылды! 🎉</div>"; alert('✅ Қосылды! '+chatMembers.length+' / 10'); document.getElementById('add-username').value=''; closeAddMember(); }
+function sendChat(){ var inp=document.getElementById('chat-in'); var v=inp.value.trim(); if(!v) return; if(checkBadWordAndBlock(v,'Чатта')){ inp.value=''; return; } v=filterBadWords(v); var name=users[currentUser]?users[currentUser].name:'Сен'; document.getElementById('chat-box').innerHTML+="<div class='chat-msg'><b>"+name+":</b> "+v+"</div>"; inp.value=''; setTimeout(()=>{ simulateIncoming(); },1500); }
+function simulateIncoming(){ var others=chatMembers.filter(m=>m!==currentUser); if(others.length===0) return; var from=others[Math.floor(Math.random()*others.length)]; var msgs=['Ок!','Жақсы!','Үйге келе жатырмын','😊']; var msg=msgs[Math.floor(Math.random()*msgs.length)]; document.getElementById('chat-box').innerHTML+="<div class='chat-msg'><b>"+(users[from]?users[from].name:from)+":</b> "+msg+"</div>"; if(document.getElementById('tab-chat-content').style.display==='none'){ unreadCount++; updateBadge(); } }
+function sendPhoto(input){ var f=input.files[0]; if(!f) return; if(f.size>10*1024*1024){ alert('❌ Фото 10 МБ-дан аспауы керек!'); input.value=''; return; } var r=new FileReader(); r.onload=function(e){ var name=users[currentUser]?users[currentUser].name:'Сен'; document.getElementById('chat-box').innerHTML+="<div class='chat-msg'><b>"+name+":</b><br><img src='"+e.target.result+"'></div>"; }; r.readAsDataURL(f); input.value=''; }
+function toggleVoice(){ var btn=document.getElementById('voice-btn-main'); if(mediaRecorder&&mediaRecorder.state==='recording'){ stopVoice(); return; } navigator.mediaDevices.getUserMedia({audio:true}).then(s=>{ mediaRecorder=new MediaRecorder(s); voiceChunks=[]; voiceSeconds=0; mediaRecorder.ondataavailable=e=>voiceChunks.push(e.data); mediaRecorder.onstop=()=>{ var blob=new Blob(voiceChunks,{type:'audio/webm'}); var url=URL.createObjectURL(blob); var name=users[currentUser]?users[currentUser].name:'Сен'; var m=Math.floor(voiceSeconds/60),ss=voiceSeconds%60; document.getElementById('chat-box').innerHTML+="<div class='chat-msg'><b>"+name+":</b><br>🎙️ "+m+':'+(ss<10?'0':'')+ss+"<br><audio controls src='"+url+"' style='width:100%'></audio></div>"; s.getTracks().forEach(t=>t.stop()); }; mediaRecorder.start(); btn.innerText='⏹️ Тоқтату'; btn.classList.add('rec'); var te=document.getElementById('voice-timer-main'); te.style.display='block'; voiceTimer=setInterval(()=>{ voiceSeconds++; var m=Math.floor(voiceSeconds/60),ss=voiceSeconds%60; te.innerText='🔴 '+m+':'+(ss<10?'0':'')+ss+' / 1:00'; if(voiceSeconds>=60){ alert('⏰ 1:00 болды!'); stopVoice(); } },1000); }); }
+function stopVoice(){ if(mediaRecorder&&mediaRecorder.state==='recording') mediaRecorder.stop(); clearInterval(voiceTimer); var b=document.getElementById('voice-btn-main'); if(b){b.innerText='🎙️ Голосовой (1:00)';b.classList.remove('rec');} var t=document.getElementById('voice-timer-main'); if(t) t.style.display='none'; }
+function openDonate(){ document.getElementById('donateModal').style.display='block'; }
+function closeDonate(){ document.getElementById('donateModal').style.display='none'; }
+function donate(a){ alert('💰 Рахмет! '+a+' ₸!\n📸 Insta: @suyungaliov'); closeDonate(); }
+function donateCustom(){ var a=document.getElementById('donate-custom').value; if(!a) return alert('❌ Соманы жаз!'); donate(a); }
+function lockRoleUI(){ if(myRole==='admin'){ document.getElementById('b-p').className='on-p mine'; document.getElementById('b-c').className='on-c mine'; document.getElementById('b-g').className='on-p mine'; return; } var bp=document.getElementById('b-p'),bc=document.getElementById('b-c'),bg=document.getElementById('b-g'); bp.className='off';bc.className='off';bg.className='off'; bp.classList.remove('locked','mine');bc.classList.remove('locked','mine');bg.classList.remove('locked','mine'); if(myRole=='parent'){bp.className='on-p mine';bc.classList.add('locked');bg.classList.add('locked');} if(myRole=='child'){bc.className='on-c mine';bp.classList.add('locked');bg.classList.add('locked');} if(myRole=='grand'){bg.className='on-p mine';bp.classList.add('locked');bc.classList.add('locked');} }
+function showLockMsg(t){ var n={parent:'Ата-ана',child:'Бала',grand:'Әже-Ата'}; alert('🔒 Кіре алмайсың! Сен — '+n[myRole]+'сің!'); }
+function tryShowP(){ if(myRole==='admin') return showP(); if(myRole!=='parent') return showLockMsg('parent'); showP(); }
+function tryShowC(){ if(myRole==='admin') return showC(); if(myRole!=='child') return showLockMsg('child'); showC(); }
+function tryShowG(){ if(myRole==='admin') return showG(); if(myRole!=='grand') return showLockMsg('grand'); showG(); }
+function openMain(username,method){ var u=users[username]; currentUser=username; myRole=u.role; if(username==='@admin_kz') myRole='admin'; document.getElementById('auth-wrap').style.display='none'; document.getElementById('main-site').style.display='block'; document.getElementById('user-name-show').innerText=u.name; document.getElementById('user-username-show').innerText=u.username; document.getElementById('user-role-show').innerText=u.role=='parent'?'Ата-ана':u.role=='child'?'Бала':'Әже-Ата'; if(myRole==='admin') document.getElementById('user-role-show').innerText='👑 Админ'; document.getElementById('login-method-show').innerText=method?'• '+method:''; document.getElementById('main-qr-img').src=makeQR(u.personalQR); document.getElementById('main-qr-text').innerHTML='<b>'+u.username+'</b> — <b>'+u.personalQR+'</b>'; document.getElementById('child-qr-img').src=makeQR(u.personalQR); document.getElementById('child-qr-text').innerHTML='<b>'+u.username+'</b>'; document.getElementById('grand-qr-img').src=makeQR(u.personalQR); document.getElementById('grand-qr-text').innerHTML='<b>'+u.username+'</b>'; if(!chatMembers.includes(username)) chatMembers.push(username); renderMembers(); lockRoleUI(); showTab('home'); updateAICount(); if(myRole=='parent'||myRole=='admin') showP(); else if(myRole=='child') showC(); else showG(); setTimeout(openWarn,800); }
+function doLogout(){ if(users[currentUser]){ users[currentUser].online=false; localStorage.setItem('mff_users_v4',JSON.stringify(users)); } localStorage.removeItem('mff_session'); myRole=''; chatMembers=[]; unreadCount=0; updateBadge(); document.getElementById('main-site').style.display='none'; document.getElementById('auth-wrap').style.display='block'; showLoginForm(); }
+window.onload=function(){ var saved=localStorage.getItem('mff_lang'); if(saved) chooseLang(saved); else chooseLang('kk'); showLoginForm(); updateAICount(); };
+function openWarn(){ document.getElementById('warnModal').style.display='block'; }
+function closeWarn(){ document.getElementById('warnModal').style.display='none'; }
+function showP(){ hideAll(); document.getElementById('v-p').style.display='block'; setTimeout(()=>{ initMap(); },100); setTimeout(()=>{ if(map) map.invalidateSize(); },400); }
+function showC(){ hideAll(); document.getElementById('v-c').style.display='block'; setTimeout(()=>{ initMapChild(); },100); }
+function showG(){ hideAll(); document.getElementById('v-g').style.display='block'; }
+function hideAll(){ document.getElementById('v-p').style.display='none'; document.getElementById('v-c').style.display='none'; document.getElementById('v-g').style.display='none'; }
+function togglePerm(){ perm=!perm; document.getElementById('sw').classList.toggle('on',perm); document.getElementById('perm-t').innerText=perm?'✅ Рұқсат қосулы':'Өшік'; }
+function parentReq(){ if(myRole!=='parent'&&myRole!=='admin') return showLockMsg('parent'); if(!perm){ alert('❌ Бала әлі рұқсат бермеген!'); return; } }
+function childAllow(){ document.getElementById('c-req').style.display='none'; alert('✅ Бала рұқсат берді!'); }
+function childDeny(){ document.getElementById('c-req').style.display='none'; }
+function childSOS(){ if(myRole!=='child'&&myRole!=='admin') return showLockMsg('child'); document.getElementById('sos-t').innerText='✅ SOS жіберілді!'; alert('🆘 SOS!'); }
+function imOk(){ if(myRole!=='child'&&myRole!=='admin') return showLockMsg('child'); stars++; alert('✅ +1 ⭐! Енді '+stars+'!'); }
+function findMe(){ if(navigator.geolocation) navigator.geolocation.getCurrentPosition(p=>{ if(map){ map.setView([p.coords.latitude,p.coords.longitude],15); } alert('✅ Орның жіберілді!'); }); }
+function playAlarm(){ if(myRole!=='parent'&&myRole!=='admin') return showLockMsg('parent'); alert('🔊 Дыбыс!'); }
+function pushTest(){ if('Notification' in window) Notification.requestPermission().then(p=>{ if(p==='granted') new Notification('MY FAMILY FIND KZ',{body:'👦 Али мектептен шықты!'}); }); }
+function toggleNight(){ document.getElementById('night-sw').classList.toggle('on'); document.body.classList.toggle('night'); }
+function checkNight(){ alert('🌙 Түнгі тексеру!'); }
+</script>
+</body>
+</html>

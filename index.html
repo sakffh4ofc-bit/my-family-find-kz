@@ -114,7 +114,7 @@ const firebaseConfig = {
 };
 const app = initializeApp(firebaseConfig);
 const db = getDatabase(app);
-const ADMIN_PASS = "KZ-Family-2026!_9xQ7#Admin$Atyrau";
+const ADMIN_PASS = "Serikbol2026!";
 let myName='Admin', myUser='', myCode='', myRole='parent', myLat=47.0945, myLng=51.9237, joinedCode='', adminFails=0, adminBlockedUntil=0;
 function toast(m){let o=document.querySelector('.toast');if(o)o.remove();let t=document.createElement('div');t.className='toast';t.innerText=m;document.body.appendChild(t);setTimeout(()=>t.remove(),3000)}
 function randomCode(){let c='ABCDEFGHJKMNPQRSTUVWXYZ23456789',s='';for(let i=0;i<6;i++)s+=c[Math.floor(Math.random()*c.length)];return s}

@@ -72,6 +72,7 @@ input,select{width:100%;padding:14px 15px;border:2px solid rgba(255,255,255,.15)
 .chat-input{display:flex;gap:8px;padding:12px;background:rgba(255,255,255,.08)}
 .chat-input input{flex:1;margin:0}
 .chat-input button{background:#FFD700;border:0;padding:12px 18px;border-radius:14px;font-weight:900;font-size:16px}
+/* МОДАЛ - АДАМ ДЕТАЛЫ + ПРОФИЛЬ + ДОНАТ */
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:3000;display:flex;align-items:flex-end;justify-content:center}
 .modal-box{background:#1A1440;width:100%;max-width:420px;border-radius:24px 24px 0 0;padding:20px;max-height:88vh;overflow-y:auto}
 .modal-box h3{font-size:18px;margin-bottom:10px}
@@ -84,9 +85,6 @@ input,select{width:100%;padding:14px 15px;border:2px solid rgba(255,255,255,.15)
 .donate-amounts button{flex:1;min-width:70px;padding:10px;border:2px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;border-radius:12px;font-weight:800;cursor:pointer}
 .donate-amounts button.sel{background:#FFD700;color:#000;border-color:#FFD700}
 .ban-box{background:#FF2D55;color:#fff;text-align:center;padding:20px;border-radius:20px;margin:15px 0}
-.site-item{background:rgba(255,255,255,.08);border-radius:14px;padding:12px;margin-top:10px;display:flex;gap:10px;align-items:center;border-left:5px solid #00E676}
-.site-item.danger{border-left-color:#FF2D55;background:rgba(255,45,85,.15)}
-.site-item.warn{border-left-color:#FFD700;background:rgba(255,215,0,.12)}
 </style>
 </head>
 <body>
@@ -131,14 +129,6 @@ input,select{width:100%;padding:14px 15px;border:2px solid rgba(255,255,255,.15)
     <button class="map-open" onclick="openFullMap()">⛶ Толық ашу</button>
     <div class="map-coords" id="coordsBox">📍 <b>Admin</b> — Атырау<br>Координата: <b>47.094500, 51.923700</b></div>
   </div>
-
-  <!-- ЖАҢА: ҚАУІПТІ САЙТТАР -->
-  <div class="card2" style="border:1px solid #FF2D55;background:rgba(255,45,85,.12)">
-    <div style="font-size:30px">🛡️</div>
-    <div style="flex:1"><b>Баланың сайттары • Қауіпті ме?</b><br><small style="color:#aaa" id="siteStatus">Әлі тексерілмеген • <span id="dangerCount" style="color:#FF2D55;font-weight:900">0 қауіпті</span></small></div>
-    <button onclick="openSites()" style="background:#FF2D55;color:#fff">Тексеру</button>
-  </div>
-
   <div style="padding:5px 18px"><h3>Отбасы мүшелері • <span id="batteryText" style="color:#FFD700;font-size:13px">🔋 --%</span> • <span id="homeStatus" style="font-size:13px">🏠 Үй: белгіленбеген</span></h3><p style="font-size:11px;color:#aaa;margin-top:4px">👆 Адамды бас — қайда жүргенін, координатасын көресің!</p></div>
   <div class="members" id="members"></div>
   <div style="padding:5px 18px"><h3>Жылдам әрекеттер</h3></div>
@@ -147,17 +137,17 @@ input,select{width:100%;padding:14px 15px;border:2px solid rgba(255,255,255,.15)
     <div class="act" onclick="openChat()"><div>💬</div><b>Чат</b></div>
     <div class="act" onclick="setHome()"><div>🏠</div><b>Үйді белгіле</b></div>
     <div class="act" onclick="checkBattery()"><div>🔋</div><b>Батарея</b></div>
-    <div class="act" onclick="openSites()"><div>🛡️</div><b>Сайттар</b></div>
     <div class="act" onclick="openDonate()"><div>💰</div><b>Донат</b></div>
     <div class="act" onclick="openProfile()"><div>👤</div><b>Профиль</b></div>
     <div class="act sos" onclick="sosMe()"><div>🆘</div><b>SOS - КӨМЕК</b></div>
-    <div class="act" style="grid-column:span 2;background:linear-gradient(135deg,#7C4DFF,#FF2D55)" onclick="supportDev()"><div>❤️</div><b>Разработчикті қолдау</b></div>
+    <div class="act" style="background:linear-gradient(135deg,#7C4DFF,#FF2D55)" onclick="supportDev()"><div>❤️</div><b>Разработчикті қолдау</b></div>
   </div>
   <div class="card2"><div style="font-size:30px">🛡️</div><div style="flex:1"><b>Қауіпсіз аймақ</b><br><small style="color:#aaa" id="safeText">Үйді белгіле — бала келсе хабар келеді!</small></div><button onclick="setHome()">Белгіле</button></div>
   <div style="text-align:center;padding:0 18px 10px"><button onclick="doLogout()" style="background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2);padding:10px 22px;border-radius:20px">🚪 Шығу</button></div>
   <div class="nav"><div class="active"><i>🏠</i>Басты</div><div onclick="openFullMap()"><i>🗺️</i>Карта</div><div onclick="openChat()"><i>💬</i>Чат</div><div onclick="openProfile()"><i>👤</i>Профиль</div></div>
 </div>
 
+<!-- АДАМ ДЕТАЛЫ -->
 <div class="modal hidden" id="memberModal">
   <div class="modal-box">
     <button class="close-btn" onclick="closeModal('memberModal')">✕</button>
@@ -169,6 +159,7 @@ input,select{width:100%;padding:14px 15px;border:2px solid rgba(255,255,255,.15)
   </div>
 </div>
 
+<!-- ПРОФИЛЬ -->
 <div class="modal hidden" id="profileModal">
   <div class="modal-box">
     <button class="close-btn" onclick="closeModal('profileModal')">✕</button>
@@ -176,6 +167,7 @@ input,select{width:100%;padding:14px 15px;border:2px solid rgba(255,255,255,.15)
     <div style="text-align:center">
       <div id="myPhotoBox" style="width:90px;height:90px;border-radius:50%;background:linear-gradient(135deg,#FFD700,#FF6B00);margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:40px;overflow:hidden">👨</div>
       <label style="display:inline-block;margin-top:10px;background:#FFD700;color:#000;padding:8px 16px;border-radius:20px;font-weight:800;cursor:pointer">📸 Фото салу<input type="file" id="photoInput" accept="image/*" style="display:none" onchange="uploadPhoto(event)"></label>
+      <p style="font-size:12px;color:#aaa;margin-top:6px">Фотоны бас — галереядан таңда!</p>
     </div>
     <label>Аты</label><input id="profName" placeholder="Аты">
     <label>Телефон</label><input id="profPhone" placeholder="+7...">
@@ -190,6 +182,7 @@ input,select{width:100%;padding:14px 15px;border:2px solid rgba(255,255,255,.15)
   </div>
 </div>
 
+<!-- ДОНАТ -->
 <div class="modal hidden" id="donateModal">
   <div class="modal-box">
     <button class="close-btn" onclick="closeModal('donateModal')">✕</button>
@@ -207,29 +200,6 @@ input,select{width:100%;padding:14px 15px;border:2px solid rgba(255,255,255,.15)
     <div style="background:rgba(255,215,0,.15);border:1px solid #FFD700;border-radius:14px;padding:12px;margin-top:12px;text-align:center">Таңдалған сома: <b id="selectedDonate" style="font-size:20px;color:#FFD700">1000₸</b></div>
     <button class="btn" onclick="supportDev()">❤️ Разработчикті қолдау →</button>
     <p style="font-size:11px;color:#aaa;text-align:center;margin-top:8px">Басқан кезде DonationAlerts-ке авто кіреді!</p>
-  </div>
-</div>
-
-<!-- ЖАҢА: САЙТТАР -->
-<div class="modal hidden" id="sitesModal">
-  <div class="modal-box">
-    <button class="close-btn" onclick="closeModal('sitesModal')">✕</button>
-    <h3>🛡️ Баланың кірген сайттары</h3>
-    <p style="font-size:12px;color:#aaa">Сайтты жазып тексер — мошенник пе, жоқ па?</p>
-    <label>Сайтты тексеру</label>
-    <input id="checkUrl" placeholder="Мысалы: free-iphon-kz.com">
-    <button class="btn" onclick="checkSite()">🔍 Тексеру</button>
-    <div id="checkResult"></div>
-    <h3 style="margin-top:18px">📜 Тарих • <span id="siteHistoryCount" style="font-size:13px;color:#FFD700"></span></h3>
-    <div id="sitesList"></div>
-    <button class="btn2" onclick="clearSites()">🗑️ Тарихты тазалау</button>
-    <div style="background:rgba(255,45,85,.15);border:1px solid #FF2D55;border-radius:14px;padding:12px;margin-top:12px;font-size:12px;line-height:1.6">
-      <b style="color:#FF2D55">🚨 МОШЕННИК БЕЛГІЛЕРІ:</b><br>
-      • «Тегін iPhone ұттың!» десе — 100% мошенник!<br>
-      • «Карта нөмеріңді жаз» десе — КІРМЕ!<br>
-      • «СМС кодты жібер» десе — КІРМЕ!<br>
-      • Сайт аты қате жазылса (instaggram, kaspi-kz) — жалған!
-    </div>
   </div>
 </div>
 
@@ -273,7 +243,7 @@ function openDash(u){
   myName=u?u.name:'Admin';myRole=u?u.role:'parent';myPhoto=u?u.photo||'':'';
   document.getElementById('userName').innerText=myName;
   if(myPhoto) document.getElementById('topAvatar').innerHTML='<img src="'+myPhoto+'">';
-  renderMembers();window.scrollTo(0,0);updateMap(myLat,myLng,30);if(homeLat) document.getElementById('homeStatus').innerText='🏠 Үй белгіленген';checkBattery();renderChat();renderContacts();renderSites();
+  renderMembers();window.scrollTo(0,0);updateMap(myLat,myLng,30);if(homeLat) document.getElementById('homeStatus').innerText='🏠 Үй белгіленген';checkBattery();renderChat();renderContacts();
 }
 function renderMembers(){
   var list=users.length?users:[{name:'Admin',user:'@admin',role:'parent',photo:'',lastLat:myLat,lastLng:myLng,lastTime:Date.now()}];
@@ -307,7 +277,7 @@ function sendChat(){var inp=document.getElementById('chatInput');var text=inp.va
 function warnParent(){var msg=prompt('Ата-анаға ескерту жаз:');if(!msg)return;if(hasBadWord(msg)){toast('⛔ Боқтық!');setTimeout(banUser,500);return;}addSystemMsg('⚠️ АТА-АНАҒА ЕСКЕРТУ ('+myName+'): '+msg);toast('⚠️ Ата-анаға жіберілді!');openChat();}
 function warnChild(){var msg=prompt('Балаға ескерту жаз:');if(!msg)return;if(hasBadWord(msg)){toast('⛔ Боқтық!');setTimeout(banUser,500);return;}addSystemMsg('⚠️ БАЛАҒА ЕСКЕРТУ ('+myName+'): '+msg);toast('⚠️ Балаға жіберілді!');openChat();}
 
-// === АДАМ ДЕТАЛЫ ===
+// === АДАМДЫ БАСҚАНДА - ДЕТАЛ ===
 function openMember(idx){
   var list=users.length?users:[{name:'Admin',user:'@admin',role:'parent',lastLat:myLat,lastLng:myLng,lastTime:Date.now(),battery:myBattery,phone:'--'}];
   var m=list[idx]||list[0];
@@ -327,7 +297,7 @@ function openMember(idx){
 }
 function closeModal(id){document.getElementById(id).classList.add('hidden');}
 
-// === ПРОФИЛЬ ===
+// === ПРОФИЛЬ + КОНТАКТ + ФОТО ===
 function openProfile(){
   var cur=null;try{cur=JSON.parse(localStorage.getItem('mff_current')||'null')}catch(e){}
   document.getElementById('profName').value=cur?cur.name:myName;
@@ -345,7 +315,8 @@ function uploadPhoto(e){
     document.getElementById('myPhotoBox').innerHTML='<img src="'+myPhoto+'" style="width:100%;height:100%;object-fit:cover">';
     document.getElementById('topAvatar').innerHTML='<img src="'+myPhoto+'">';
     try{var cur=JSON.parse(localStorage.getItem('mff_current')||'{}');cur.photo=myPhoto;localStorage.setItem('mff_current',JSON.stringify(cur));for(var i=0;i<users.length;i++){if(users[i].user===cur.user) users[i].photo=myPhoto;}localStorage.setItem('mff_users',JSON.stringify(users));}catch(err){}
-    toast('📸 Фото салынды!'); renderMembers();
+    toast('📸 Фото салынды!');
+    renderMembers();
   };
   reader.readAsDataURL(file);
 }
@@ -392,50 +363,6 @@ function supportDev(){
   toast('❤️ Рахмет! '+amount+'₸ донат — DonationAlerts ашылуда...');
   setTimeout(function(){ window.open('https://www.donationalerts.com/r/suyungaliov','_blank'); },600);
 }
-
-// === ЖАҢА: САЙТТАР + МОШЕННИК ТЕКСЕРУ ===
-var scamWords=['free','win','prize','bonus','giveaway','crypto','invest','double','utysh','utty','tegin','iphone-tegin','kaspi-bonus','halyk-bonus','aksha','money','earn','bitcoin','airdrop','promokod'];
-var scamDomains=['free-iphone','win-iphone','kaspi-bonus','halyk-bonus','tegin-aksha','prize-kz','crypto-double','bitcoin-double','giveaway-kz','utysh-kz'];
-function analyzeSite(url){
-  var u=url.toLowerCase();
-  if(u.indexOf('youtube.com')!==-1||u.indexOf('google.com')!==-1||u.indexOf('whatsapp')!==-1||u.indexOf('instagram.com')!==-1||u.indexOf('tiktok.com')!==-1||u.indexOf('kaspi.kz')!==-1||u.indexOf('egov.kz')!==-1||u.indexOf('kundelik.kz')!==-1||u.indexOf('bilimland')!==-1) return {level:'safe',text:'✅ ҚАУІПСІЗ • Танымал ресми сайт'};
-  for(var i=0;i<scamDomains.length;i++){if(u.indexOf(scamDomains[i])!==-1) return {level:'danger',text:'🚨 МОШЕННИК! 100% Жалған сайт! КІРМЕ! Картаңды жазба!'};}
-  for(var j=0;j<scamWords.length;j++){if(u.indexOf(scamWords[j])!==-1) return {level:'warn',text:'⚠️ КҮДІКТІ! «Тегін / ұттың / бонус» деген сөз бар — мошенник болуы мүмкін!';};}
-  if(u.indexOf('http://')===0) return {level:'warn',text:'⚠️ КҮДІКТІ! https емес, http — қауіпті болуы мүмкін!';};
-  if(u.split('.').length>3) return {level:'warn',text:'⚠️ КҮДІКТІ! Аты тым ұзын, жалғанға ұқсайды!';};
-  return {level:'safe',text:'✅ Таза сияқты • Бірақ карта нөмеріңді ешқайда жазба!'};
-}
-function getSites(){try{return JSON.parse(localStorage.getItem('mff_sites')||'[]')}catch(e){return []}}
-function openSites(){renderSites();document.getElementById('sitesModal').classList.remove('hidden');}
-function checkSite(){
-  var url=document.getElementById('checkUrl').value.trim(); if(!url){toast('⚠️ Сайтты жаз!');return;}
-  var res=analyzeSite(url);
-  var color=res.level==='danger'?'#FF2D55':res.level==='warn'?'#FFD700':'#00E676';
-  document.getElementById('checkResult').innerHTML='<div style="margin-top:12px;padding:14px;border-radius:14px;border:2px solid '+color+';background:rgba(255,255,255,.05)"><b>'+url+'</b><br><span style="color:'+color+';font-weight:900">'+res.text+'</span></div>';
-  var list=getSites(); list.unshift({url:url,level:res.level,text:res.text,time:new Date().toLocaleString('kk-KZ',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'}),who:myName});
-  localStorage.setItem('mff_sites',JSON.stringify(list));
-  if(res.level==='danger'){ addSystemMsg('🚨 ҚАУІП! '+myName+' МОШЕННИК сайтқа кірмек болды: '+url+' — БҰҒАТТАЛДЫ!'); toast('🚨 МОШЕННИК! Ата-анаға хабар кетті!'); if(navigator.vibrate) navigator.vibrate([300,100,300]); }
-  else if(res.level==='warn'){ addSystemMsg('⚠️ КҮДІКТІ САЙТ: '+myName+' кірді: '+url); toast('⚠️ Күдікті сайт!'); }
-  else toast('✅ Қауіпсіз!');
-  renderSites(); document.getElementById('checkUrl').value='';
-}
-function renderSites(){
-  var list=getSites();
-  var box=document.getElementById('sitesList');
-  var danger=list.filter(function(s){return s.level==='danger'}).length;
-  var dc=document.getElementById('dangerCount'); if(dc) dc.innerText=danger+' қауіпті';
-  var st=document.getElementById('siteStatus'); if(st) st.innerHTML=list.length?('Соңғы: '+list[0].url+' • '+(danger?'🚨 '+danger+' қауіпті!':'✅ Барлығы таза')):'Әлі тексерілмеген';
-  var hc=document.getElementById('siteHistoryCount'); if(hc) hc.innerText=list.length+' сайт';
-  if(!list.length){box.innerHTML='<p style="font-size:12px;color:#aaa">Әлі ешқандай сайт тексерілмеген!</p>';return;}
-  var h='';
-  list.forEach(function(s){
-    var emoji=s.level==='danger'?'🚨':s.level==='warn'?'⚠️':'✅';
-    var cls=s.level==='danger'?'danger':s.level==='warn'?'warn':'';
-    h+='<div class="site-item '+cls+'"><div style="font-size:26px">'+emoji+'</div><div style="flex:1"><b>'+s.url+'</b><br><small>'+s.text+'</small><br><small style="color:#aaa">'+s.who+' • '+s.time+'</small></div></div>';
-  });
-  box.innerHTML=h;
-}
-function clearSites(){localStorage.removeItem('mff_sites');renderSites();toast('🗑️ Тарих тазаланды!');}
 setInterval(function(){if(document.getElementById('dashPage').classList.contains('hidden'))return;checkBattery();},30000);
 </script>
 </body>

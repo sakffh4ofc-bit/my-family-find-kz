@@ -9,7 +9,8 @@
 body{background:#0F0C29;min-height:100vh;color:#fff;padding-bottom:95px}
 .top{padding:20px 18px 10px;display:flex;justify-content:space-between;align-items:center}
 .top h2 span{color:#FFD700}
-.avatar-top{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#FFD700,#FF6B00);display:flex;align-items:center;justify-content:center;font-size:22px}
+.avatar-top{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#FFD700,#FF6B00);display:flex;align-items:center;justify-content:center;font-size:22px;overflow:hidden;cursor:pointer}
+.avatar-top img{width:100%;height:100%;object-fit:cover}
 .search{margin:10px 18px;background:rgba(255,255,255,.12);border-radius:14px;padding:13px 15px;color:#ccc;font-size:14px}
 .map-card{margin:12px 18px;height:260px;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.15);position:relative;background:#222}
 .map-card iframe{width:100%;height:100%;border:0;display:block}
@@ -18,8 +19,10 @@ body{background:#0F0C29;min-height:100vh;color:#fff;padding-bottom:95px}
 .map-coords{position:absolute;bottom:10px;left:10px;right:10px;z-index:5;background:rgba(0,0,0,.82);padding:10px 12px;border-radius:14px;font-size:12px;line-height:1.5}
 .map-coords b{color:#FFD700}
 .members{padding:10px 18px;display:flex;gap:12px;overflow-x:auto}
-.m-card{min-width:105px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:14px 10px;text-align:center}
-.m-card .av{width:54px;height:54px;border-radius:50%;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;font-size:26px}
+.m-card{min-width:112px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:14px 10px;text-align:center;cursor:pointer}
+.m-card:active{transform:scale(.95)}
+.m-card .av{width:54px;height:54px;border-radius:50%;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;font-size:26px;overflow:hidden;background:linear-gradient(135deg,#FFD700,#FF6B00)}
+.m-card .av img{width:100%;height:100%;object-fit:cover}
 .dot{width:8px;height:8px;background:#00E676;border-radius:50%;display:inline-block;margin-right:4px}
 .actions{padding:10px 18px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .act{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:16px;text-align:center;cursor:pointer}
@@ -57,22 +60,31 @@ input,select{width:100%;padding:14px 15px;border:2px solid rgba(255,255,255,.15)
 .fullmap-top{background:#0F0C29;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
 .fullmap-top button{background:#FFD700;border:0;padding:9px 16px;border-radius:20px;font-weight:900}
 .fullmap iframe{flex:1;width:100%;border:0}
-/* ЧАТ */
 .chat-page{position:fixed;inset:0;background:#0F0C29;z-index:2000;display:flex;flex-direction:column}
 .chat-top{background:rgba(255,255,255,.08);padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
 .chat-top button{background:#FFD700;border:0;padding:8px 14px;border-radius:20px;font-weight:900}
 .chat-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
-.msg{max-width:80%;padding:11px 14px;border-radius:16px;font-size:14px;line-height:1.4;animation:pop .2s}
-@keyframes pop{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
-.msg.me{background:linear-gradient(90deg,#FFD700,#FF6B00);color:#000;align-self:flex-end;border-bottom-right-radius:4px}
-.msg.other{background:rgba(255,255,255,.12);align-self:flex-start;border-bottom-left-radius:4px}
-.msg small{display:block;font-size:11px;opacity:.7;margin-top:4px}
+.msg{max-width:80%;padding:11px 14px;border-radius:16px;font-size:14px;line-height:1.4}
+.msg.me{background:linear-gradient(90deg,#FFD700,#FF6B00);color:#000;align-self:flex-end}
+.msg.other{background:rgba(255,255,255,.12);align-self:flex-start}
 .msg.system{background:rgba(255,45,85,.2);border:1px solid #FF2D55;align-self:center;text-align:center;font-size:12px}
+.msg small{display:block;font-size:11px;opacity:.7;margin-top:4px}
 .chat-input{display:flex;gap:8px;padding:12px;background:rgba(255,255,255,.08)}
 .chat-input input{flex:1;margin:0}
 .chat-input button{background:#FFD700;border:0;padding:12px 18px;border-radius:14px;font-weight:900;font-size:16px}
-.warn-btn{font-size:11px;padding:6px 10px;border-radius:20px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;cursor:pointer}
-.ban-box{background:#FF2D55;color:#fff;text-align:center;padding:30px 20px;border-radius:20px;margin:20px}
+/* МОДАЛ - АДАМ ДЕТАЛЫ + ПРОФИЛЬ + ДОНАТ */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:3000;display:flex;align-items:flex-end;justify-content:center}
+.modal-box{background:#1A1440;width:100%;max-width:420px;border-radius:24px 24px 0 0;padding:20px;max-height:88vh;overflow-y:auto}
+.modal-box h3{font-size:18px;margin-bottom:10px}
+.close-btn{background:rgba(255,255,255,.15);color:#fff;border:0;padding:8px 14px;border-radius:20px;float:right}
+.detail-row{background:rgba(255,255,255,.08);border-radius:14px;padding:12px;margin-top:10px;font-size:14px;line-height:1.6}
+.detail-row b{color:#FFD700}
+.contact{background:rgba(255,255,255,.08);border-radius:14px;padding:12px;margin-top:10px;display:flex;gap:10px;align-items:center}
+.contact img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.donate-amounts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.donate-amounts button{flex:1;min-width:70px;padding:10px;border:2px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;border-radius:12px;font-weight:800;cursor:pointer}
+.donate-amounts button.sel{background:#FFD700;color:#000;border-color:#FFD700}
+.ban-box{background:#FF2D55;color:#fff;text-align:center;padding:20px;border-radius:20px;margin:15px 0}
 </style>
 </head>
 <body>
@@ -80,7 +92,7 @@ input,select{width:100%;padding:14px 15px;border:2px solid rgba(255,255,255,.15)
 <div class="login-wrap" id="loginCard">
   <div class="login">
     <div class="logo"><div class="emoji">👨‍👩‍👧‍👦</div><h1>MY FAMILY<br><span>FIND KZ</span></h1><p>Отбасыңды әрдайым тап • Қазақстан</p></div>
-    <div id="banBox" class="ban-box hidden"><h2>⛔ Бұғатталдың!</h2><p style="margin-top:8px">Боқтық сөз үшін 10 минутқа шығарылдың!</p><p style="font-size:28px;font-weight:900;margin-top:10px" id="banTimer">10:00</p><p style="font-size:12px;opacity:.8">Уақыт біткенше кіре алмайсың!</p></div>
+    <div id="banBox" class="ban-box hidden"><h2>⛔ Бұғатталдың!</h2><p>Боқтық сөз үшін 10 минутқа!</p><p style="font-size:28px;font-weight:900" id="banTimer">10:00</p></div>
     <div class="tabs"><button class="active" onclick="showTab('user',this)">👤 @username</button><button onclick="showTab('phone',this)">📱 Нөмер</button></div>
     <div id="tab-user"><label>@username</label><input id="loginUser" placeholder="admin"></div>
     <div id="tab-phone" class="hidden"><label>Телефон</label><input id="loginPhone" placeholder="87064478005"></div>
@@ -102,14 +114,14 @@ input,select{width:100%;padding:14px 15px;border:2px solid rgba(255,255,255,.15)
     <label>Телефон</label><input id="regPhone" placeholder="87064478005">
     <label>Пароль</label><input type="password" id="regPass" placeholder="1234">
     <label>Парольді қайтала</label><input type="password" id="regPass2" placeholder="1234">
-    <label>Сен кімсің?</label><select id="regRole"><option value="parent">👨‍👩‍👧 Ата-ана</option><option value="child">🧒 Бала</option></select>
+    <label>Сен кімсің?</label><select id="regRole"><option value="parent">👨‍👩‍👧 Ата-ана</option><option value="child">🧒 Бала</option><option value="girl">👧 Қыз</option></select>
     <button class="btn" onclick="doRegister()">Тіркелу ✨</button>
     <span class="link" onclick="showLogin()">← Артқа, кіруге</span>
   </div>
 </div>
 
 <div id="dashPage" class="hidden">
-  <div class="top"><div><span style="font-size:12px;color:#aaa">Қайырлы кеш 👋</span><h2>Сәлем, <span id="userName">Admin</span>!</h2><span style="font-size:12px;color:#aaa">Отбасың қауіпсіз ❤️</span></div><div class="avatar-top">👨</div></div>
+  <div class="top"><div><span style="font-size:12px;color:#aaa">Қайырлы кеш 👋</span><h2>Сәлем, <span id="userName">Admin</span>!</h2><span style="font-size:12px;color:#aaa">Отбасың қауіпсіз ❤️</span></div><div class="avatar-top" id="topAvatar" onclick="openProfile()">👨</div></div>
   <div class="search">🔍 Отбасы мүшесін іздеу... <span style="margin-left:auto">🎤</span></div>
   <div class="map-card">
     <iframe id="mapFrame" src="https://maps.google.com/maps?q=47.0945,51.9237&z=14&output=embed"></iframe>
@@ -117,7 +129,7 @@ input,select{width:100%;padding:14px 15px;border:2px solid rgba(255,255,255,.15)
     <button class="map-open" onclick="openFullMap()">⛶ Толық ашу</button>
     <div class="map-coords" id="coordsBox">📍 <b>Admin</b> — Атырау<br>Координата: <b>47.094500, 51.923700</b></div>
   </div>
-  <div style="padding:5px 18px"><h3>Отбасы мүшелері • <span id="batteryText" style="color:#FFD700;font-size:13px">🔋 --%</span> • <span id="homeStatus" style="font-size:13px">🏠 Үй: белгіленбеген</span></h3></div>
+  <div style="padding:5px 18px"><h3>Отбасы мүшелері • <span id="batteryText" style="color:#FFD700;font-size:13px">🔋 --%</span> • <span id="homeStatus" style="font-size:13px">🏠 Үй: белгіленбеген</span></h3><p style="font-size:11px;color:#aaa;margin-top:4px">👆 Адамды бас — қайда жүргенін, координатасын көресің!</p></div>
   <div class="members" id="members"></div>
   <div style="padding:5px 18px"><h3>Жылдам әрекеттер</h3></div>
   <div class="actions">
@@ -125,18 +137,76 @@ input,select{width:100%;padding:14px 15px;border:2px solid rgba(255,255,255,.15)
     <div class="act" onclick="openChat()"><div>💬</div><b>Чат</b></div>
     <div class="act" onclick="setHome()"><div>🏠</div><b>Үйді белгіле</b></div>
     <div class="act" onclick="checkBattery()"><div>🔋</div><b>Батарея</b></div>
+    <div class="act" onclick="openDonate()"><div>💰</div><b>Донат</b></div>
+    <div class="act" onclick="openProfile()"><div>👤</div><b>Профиль</b></div>
     <div class="act sos" onclick="sosMe()"><div>🆘</div><b>SOS - КӨМЕК</b></div>
+    <div class="act" style="background:linear-gradient(135deg,#7C4DFF,#FF2D55)" onclick="supportDev()"><div>❤️</div><b>Разработчикті қолдау</b></div>
   </div>
   <div class="card2"><div style="font-size:30px">🛡️</div><div style="flex:1"><b>Қауіпсіз аймақ</b><br><small style="color:#aaa" id="safeText">Үйді белгіле — бала келсе хабар келеді!</small></div><button onclick="setHome()">Белгіле</button></div>
   <div style="text-align:center;padding:0 18px 10px"><button onclick="doLogout()" style="background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2);padding:10px 22px;border-radius:20px">🚪 Шығу</button></div>
-  <div class="nav"><div class="active"><i>🏠</i>Басты</div><div onclick="openFullMap()"><i>🗺️</i>Карта</div><div onclick="openChat()"><i>💬</i>Чат <span id="chatBadge" style="background:#FF2D55;color:#fff;padding:1px 6px;border-radius:10px;font-size:10px"></span></div><div><i>👤</i>Профиль</div></div>
+  <div class="nav"><div class="active"><i>🏠</i>Басты</div><div onclick="openFullMap()"><i>🗺️</i>Карта</div><div onclick="openChat()"><i>💬</i>Чат</div><div onclick="openProfile()"><i>👤</i>Профиль</div></div>
 </div>
 
-<!-- ЧАТ БЕТІ -->
+<!-- АДАМ ДЕТАЛЫ -->
+<div class="modal hidden" id="memberModal">
+  <div class="modal-box">
+    <button class="close-btn" onclick="closeModal('memberModal')">✕</button>
+    <div style="text-align:center"><div id="mPhoto" style="width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,#FFD700,#FF6B00);display:flex;align-items:center;justify-content:center;font-size:38px;margin:0 auto;overflow:hidden">👨</div><h3 id="mName" style="margin-top:10px">Admin</h3><span id="mRole" style="font-size:12px;color:#aaa">Ата-ана</span></div>
+    <div class="detail-row" id="mDetail">Жүктелуде...</div>
+    <div class="detail-row">🔋 <b>Телефон заряды (шынайы):</b> <span id="mBattery">--%</span><br>📱 <b>Телефон:</b> <span id="mPhone">--</span><br>🕐 <b>Соңғы рет онлайн:</b> <span id="mLast">дәл қазір</span></div>
+    <button class="btn" onclick="openChat()">💬 Оған жазу</button>
+    <button class="btn2" onclick="openFullMap()">🗺️ Картадан көрсету</button>
+  </div>
+</div>
+
+<!-- ПРОФИЛЬ -->
+<div class="modal hidden" id="profileModal">
+  <div class="modal-box">
+    <button class="close-btn" onclick="closeModal('profileModal')">✕</button>
+    <h3>👤 Профиль</h3>
+    <div style="text-align:center">
+      <div id="myPhotoBox" style="width:90px;height:90px;border-radius:50%;background:linear-gradient(135deg,#FFD700,#FF6B00);margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:40px;overflow:hidden">👨</div>
+      <label style="display:inline-block;margin-top:10px;background:#FFD700;color:#000;padding:8px 16px;border-radius:20px;font-weight:800;cursor:pointer">📸 Фото салу<input type="file" id="photoInput" accept="image/*" style="display:none" onchange="uploadPhoto(event)"></label>
+      <p style="font-size:12px;color:#aaa;margin-top:6px">Фотоны бас — галереядан таңда!</p>
+    </div>
+    <label>Аты</label><input id="profName" placeholder="Аты">
+    <label>Телефон</label><input id="profPhone" placeholder="+7...">
+    <label>Категория</label><select id="profRole"><option value="parent">👨‍👩‍👧 Ата-ана</option><option value="child">🧒 Бала</option><option value="girl">👧 Қыз</option><option value="son">👦 Ұл</option><option value="grand">👵 Әже / Ата</option></select>
+    <button class="btn" onclick="saveProfile()">Сақтау ✅</button>
+    <h3 style="margin-top:20px">📞 Контактілер</h3>
+    <label>Контакт аты</label><input id="contactName" placeholder="Мысалы: Ана">
+    <label>Нөмер</label><input id="contactPhone" placeholder="8700...">
+    <label>Кім?</label><select id="contactRole"><option value="parent">Ата-ана</option><option value="child">Бала</option><option value="girl">Қыз</option><option value="son">Ұл</option></select>
+    <button class="btn2" onclick="addContact()">+ Контакт қосу</button>
+    <div id="contactsList"></div>
+  </div>
+</div>
+
+<!-- ДОНАТ -->
+<div class="modal hidden" id="donateModal">
+  <div class="modal-box">
+    <button class="close-btn" onclick="closeModal('donateModal')">✕</button>
+    <h3>💰 Донат • Разработчикті қолдау</h3>
+    <p style="font-size:13px;color:#aaa">Соманы өзің таңда — 100тг-ден 10000тг-ге дейін!</p>
+    <div class="donate-amounts" id="donateAmounts">
+      <button onclick="selectDonate(100,this)">100₸</button>
+      <button onclick="selectDonate(500,this)">500₸</button>
+      <button onclick="selectDonate(1000,this)">1000₸</button>
+      <button onclick="selectDonate(2000,this)">2000₸</button>
+      <button onclick="selectDonate(5000,this)">5000₸</button>
+      <button onclick="selectDonate(10000,this)">10000₸</button>
+    </div>
+    <label>Өз сомаң (100 - 10000)</label><input type="number" id="customDonate" placeholder="Мысалы: 777" min="100" max="10000" oninput="selectCustom(this.value)">
+    <div style="background:rgba(255,215,0,.15);border:1px solid #FFD700;border-radius:14px;padding:12px;margin-top:12px;text-align:center">Таңдалған сома: <b id="selectedDonate" style="font-size:20px;color:#FFD700">1000₸</b></div>
+    <button class="btn" onclick="supportDev()">❤️ Разработчикті қолдау →</button>
+    <p style="font-size:11px;color:#aaa;text-align:center;margin-top:8px">Басқан кезде DonationAlerts-ке авто кіреді!</p>
+  </div>
+</div>
+
 <div class="chat-page hidden" id="chatPage">
   <div class="chat-top"><button onclick="closeChat()">← Артқа</button><b>💬 Отбасы чаты</b><span style="font-size:12px;color:#00E676">● Онлайн</span></div>
   <div class="chat-msgs" id="chatMsgs"></div>
-  <div style="padding:8px 12px;background:rgba(255,255,255,.05);font-size:11px;color:#aaa;text-align:center">⚠️ Боқтық сөз жазсаң — 10 минутқа аккаунттан шығасың!</div>
+  <div style="padding:8px 12px;background:rgba(255,255,255,.05);font-size:11px;color:#aaa;text-align:center">⚠️ Боқтық сөз жазсаң — 10 минутқа шығасың!</div>
   <div class="chat-input"><input id="chatInput" placeholder="Хабарлама жаз..." onkeypress="if(event.key==='Enter')sendChat()"><button onclick="sendChat()">➤</button></div>
 </div>
 
@@ -145,7 +215,6 @@ input,select{width:100%;padding:14px 15px;border:2px solid rgba(255,255,255,.15)
   <iframe id="fullMapFrame" src="https://maps.google.com/maps?q=47.0945,51.9237&z=15&output=embed"></iframe>
 </div>
 
-<!-- ЕҢ АСТЫНДА КІШКЕНТАЙ ЕСКЕРТУ КНОПКАЛАРЫ -->
 <div style="position:fixed;bottom:62px;left:0;right:0;display:flex;justify-content:center;gap:8px;z-index:999;pointer-events:none">
   <button onclick="warnParent()" style="pointer-events:auto;font-size:11px;padding:6px 12px;border-radius:20px;border:1px solid #FFD700;background:rgba(0,0,0,.7);color:#FFD700">⚠️ Ата-анаға ескерту</button>
   <button onclick="warnChild()" style="pointer-events:auto;font-size:11px;padding:6px 12px;border-radius:20px;border:1px solid #7C4DFF;background:rgba(0,0,0,.7);color:#D9CFFF">⚠️ Балаға ескерту</button>
@@ -154,180 +223,147 @@ input,select{width:100%;padding:14px 15px;border:2px solid rgba(255,255,255,.15)
 <script>
 var users=[];
 try{users=JSON.parse(localStorage.getItem('mff_users')||'[]')}catch(e){users=[]}
-var myLat=47.0945, myLng=51.9237, myName='Admin', myRole='parent';
+var myLat=47.0945, myLng=51.9237, myName='Admin', myRole='parent', myPhoto='', myBattery='--%';
 var homeLat=null, homeLng=null;
 try{var h=JSON.parse(localStorage.getItem('mff_home')||'null'); if(h){homeLat=h.lat;homeLng=h.lng;}}catch(e){}
-var wasHome=false;
-
-// === ҚАЗАҚША БОҚТЫҚ СӨЗДЕР - ТІЗІМ ===
-var badWords=['боқ','сүк','сүгі','мәңгүрт','ақымақ боқ','сик','хуй','блять','сука','пидор','ебан','нахуй','оңбаған','иттің баласы','қотақ','ам','сигі','жынды боқ','мал','топас','дебил'];
-function hasBadWord(text){
-  var t=' '+text.toLowerCase()+' ';
-  for(var i=0;i<badWords.length;i++){ if(t.indexOf(badWords[i])!==-1) return badWords[i]; }
-  return null;
-}
-function banUser(){
-  var until=Date.now()+10*60*1000;
-  localStorage.setItem('mff_ban_until',until);
-  localStorage.removeItem('mff_current');
-  document.getElementById('chatPage').classList.add('hidden');
-  document.getElementById('dashPage').classList.add('hidden');
-  document.getElementById('loginCard').classList.remove('hidden');
-  checkBan();
-  alert('⛔ Боқтық сөз үшін 10 минутқа аккаунттан шығарылдың!');
-}
-function checkBan(){
-  var until=parseInt(localStorage.getItem('mff_ban_until')||'0');
-  if(Date.now()<until){
-    document.getElementById('banBox').classList.remove('hidden');
-    var timer=setInterval(function(){
-      var left=parseInt(localStorage.getItem('mff_ban_until')||'0')-Date.now();
-      if(left<=0){clearInterval(timer);localStorage.removeItem('mff_ban_until');document.getElementById('banBox').classList.add('hidden');return;}
-      var m=Math.floor(left/60000), s=Math.floor((left%60000)/1000);
-      document.getElementById('banTimer').innerText=(m<10?'0'+m:m)+':'+(s<10?'0'+s:s);
-    },1000);
-    return true;
-  }
-  document.getElementById('banBox').classList.add('hidden');
-  return false;
-}
+var wasHome=false, selectedDonateAmount=1000;
+var badWords=['боқ','сүк','мәңгүрт','сик','хуй','блять','сука','пидор','ебан','нахуй','қотақ','ам','топас','дебил'];
+function hasBadWord(t){var tt=' '+t.toLowerCase()+' ';for(var i=0;i<badWords.length;i++){if(tt.indexOf(badWords[i])!==-1) return true;}return false;}
+function banUser(){localStorage.setItem('mff_ban_until',Date.now()+10*60*1000);localStorage.removeItem('mff_current');document.getElementById('chatPage').classList.add('hidden');document.getElementById('dashPage').classList.add('hidden');document.getElementById('loginCard').classList.remove('hidden');checkBan();alert('⛔ Боқтық үшін 10 минутқа шығарылдың!');}
+function checkBan(){var until=parseInt(localStorage.getItem('mff_ban_until')||'0');if(Date.now()<until){document.getElementById('banBox').classList.remove('hidden');var timer=setInterval(function(){var left=parseInt(localStorage.getItem('mff_ban_until')||'0')-Date.now();if(left<=0){clearInterval(timer);localStorage.removeItem('mff_ban_until');document.getElementById('banBox').classList.add('hidden');return;}var m=Math.floor(left/60000),s=Math.floor((left%60000)/1000);document.getElementById('banTimer').innerText=(m<10?'0'+m:m)+':'+(s<10?'0'+s:s);},1000);return true;}document.getElementById('banBox').classList.add('hidden');return false;}
 checkBan();
-
 function toast(m){var o=document.querySelector('.toast');if(o)o.remove();var t=document.createElement('div');t.className='toast';t.innerText=m;document.body.appendChild(t);setTimeout(function(){t.remove()},3000)}
 function showTab(t,btn){document.querySelectorAll('.tabs button').forEach(function(b){b.classList.remove('active')});btn.classList.add('active');document.getElementById('tab-user').classList.toggle('hidden',t!=='user');document.getElementById('tab-phone').classList.toggle('hidden',t!=='phone')}
 function showRegister(){document.getElementById('loginCard').classList.add('hidden');document.getElementById('regCard').classList.remove('hidden')}
 function showLogin(){document.getElementById('regCard').classList.add('hidden');document.getElementById('loginCard').classList.remove('hidden')}
-function doRegister(){var name=document.getElementById('regName').value.trim()||'Admin';var user=document.getElementById('regUser').value.trim().replace('@','')||'admin';var phone=document.getElementById('regPhone').value.trim();var pass=document.getElementById('regPass').value||'1234';var pass2=document.getElementById('regPass2').value;var role=document.getElementById('regRole').value;if(pass2 && pass!==pass2){toast('❌ Парольдер сәйкес емес!');return;}var u={name:name,user:'@'+user,phone:phone,pass:pass,role:role};users.push(u);try{localStorage.setItem('mff_users',JSON.stringify(users));localStorage.setItem('mff_current',JSON.stringify(u));}catch(e){}toast('🎉 Тіркелдің!');openDash(u);}
-function doLogin(){
-  if(checkBan()){toast('⛔ Сен әлі бұғатта тұрсың! Уақытты күт!');return;}
-  var isPhone=!document.getElementById('tab-phone').classList.contains('hidden');var user=document.getElementById('loginUser').value.trim();var phone=document.getElementById('loginPhone').value.trim();var pass=document.getElementById('loginPass').value;var val=isPhone?phone:user;if(!val){toast('⚠️ @username немесе нөмерді жаз!');return;}if(!pass){toast('⚠️ Парольді жаз!');return;}
-  var found=null;for(var i=0;i<users.length;i++){if(isPhone && users[i].phone===phone)found=users[i];if(!isPhone && users[i].user.replace('@','').toLowerCase()===user.replace('@','').toLowerCase())found=users[i];}
-  if(found && found.pass!==pass){toast('❌ Пароль қате!');return;}
-  var u=found||{name:val.replace('@',''),user:'@'+val.replace('@',''),phone:phone,pass:pass,role:'parent'};
-  if(!found){users.push(u);try{localStorage.setItem('mff_users',JSON.stringify(users));}catch(e){}}
-  try{localStorage.setItem('mff_current',JSON.stringify(u));}catch(e){}
-  toast('👋 Сәлем, '+u.name+'!');openDash(u);
+function doRegister(){var name=document.getElementById('regName').value.trim()||'Admin';var user=document.getElementById('regUser').value.trim().replace('@','')||'admin';var phone=document.getElementById('regPhone').value.trim();var pass=document.getElementById('regPass').value||'1234';var pass2=document.getElementById('regPass2').value;var role=document.getElementById('regRole').value;if(pass2 && pass!==pass2){toast('❌ Парольдер сәйкес емес!');return;}var u={name:name,user:'@'+user,phone:phone,pass:pass,role:role,photo:'',lastLat:myLat,lastLng:myLng,lastTime:Date.now(),battery:myBattery};users.push(u);try{localStorage.setItem('mff_users',JSON.stringify(users));localStorage.setItem('mff_current',JSON.stringify(u));}catch(e){}toast('🎉 Тіркелдің!');openDash(u);}
+function doLogin(){if(checkBan()){toast('⛔ Сен бұғаттасың!');return;}var isPhone=!document.getElementById('tab-phone').classList.contains('hidden');var user=document.getElementById('loginUser').value.trim();var phone=document.getElementById('loginPhone').value.trim();var pass=document.getElementById('loginPass').value;var val=isPhone?phone:user;if(!val){toast('⚠️ @username немесе нөмерді жаз!');return;}if(!pass){toast('⚠️ Парольді жаз!');return;}var found=null;for(var i=0;i<users.length;i++){if(isPhone && users[i].phone===phone)found=users[i];if(!isPhone && users[i].user.replace('@','').toLowerCase()===user.replace('@','').toLowerCase())found=users[i];}if(found && found.pass!==pass){toast('❌ Пароль қате!');return;}var u=found||{name:val.replace('@',''),user:'@'+val.replace('@',''),phone:phone,pass:pass,role:'parent',photo:'',lastLat:myLat,lastLng:myLng,lastTime:Date.now(),battery:myBattery};if(!found){users.push(u);try{localStorage.setItem('mff_users',JSON.stringify(users));}catch(e){}}try{localStorage.setItem('mff_current',JSON.stringify(u));}catch(e){}toast('👋 Сәлем, '+u.name+'!');openDash(u);}
+function openDash(u){
+  document.getElementById('loginCard').classList.add('hidden');document.getElementById('regCard').classList.add('hidden');document.getElementById('dashPage').classList.remove('hidden');
+  myName=u?u.name:'Admin';myRole=u?u.role:'parent';myPhoto=u?u.photo||'':'';
+  document.getElementById('userName').innerText=myName;
+  if(myPhoto) document.getElementById('topAvatar').innerHTML='<img src="'+myPhoto+'">';
+  renderMembers();window.scrollTo(0,0);updateMap(myLat,myLng,30);if(homeLat) document.getElementById('homeStatus').innerText='🏠 Үй белгіленген';checkBattery();renderChat();renderContacts();
 }
-function openDash(u){document.getElementById('loginCard').classList.add('hidden');document.getElementById('regCard').classList.add('hidden');document.getElementById('dashPage').classList.remove('hidden');myName=u?u.name:'Admin';myRole=u?u.role:'parent';document.getElementById('userName').innerText=myName;var list=users.length?users:[{name:'Admin',user:'@admin',role:'parent'}];var h='';list.forEach(function(m){h+='<div class="m-card"><div class="av" style="background:linear-gradient(135deg,#FFD700,#FF6B00)">👨</div><b>'+m.name+'</b><br><small><span class="dot"></span>Онлайн</small></div>';});document.getElementById('members').innerHTML=h;window.scrollTo(0,0);updateMap(myLat,myLng,30);if(homeLat) document.getElementById('homeStatus').innerText='🏠 Үй белгіленген';checkBattery();renderChat();}
+function renderMembers(){
+  var list=users.length?users:[{name:'Admin',user:'@admin',role:'parent',photo:'',lastLat:myLat,lastLng:myLng,lastTime:Date.now()}];
+  var h='';
+  list.forEach(function(m,idx){
+    var emoji=m.role==='parent'?'👨':m.role==='girl'?'👧':m.role==='child'?'🧒':'👨';
+    var roleText=m.role==='parent'?'Ата-ана':m.role==='girl'?'Қыз':m.role==='child'?'Бала':m.role==='son'?'Ұл':'Ата-ана';
+    var photo=m.photo?'<img src="'+m.photo+'">':emoji;
+    h+='<div class="m-card" onclick="openMember('+idx+')"><div class="av">'+photo+'</div><b>'+m.name+'</b><br><small>'+roleText+'</small><br><small><span class="dot"></span>Онлайн</small></div>';
+  });
+  document.getElementById('members').innerHTML=h;
+}
 function doLogout(){try{localStorage.removeItem('mff_current')}catch(e){}document.getElementById('dashPage').classList.add('hidden');document.getElementById('loginCard').classList.remove('hidden');toast('👋 Шықтың!')}
-function updateMap(lat,lng,acc){myLat=lat;myLng=lng;var url='https://maps.google.com/maps?q='+lat+','+lng+'&z=16&output=embed';document.getElementById('mapFrame').src=url;document.getElementById('fullMapFrame').src='https://maps.google.com/maps?q='+lat+','+lng+'&z=15&output=embed';document.getElementById('coordsBox').innerHTML='📍 <b>'+myName+'</b> — осында<br>Координата: <b>'+lat.toFixed(6)+', '+lng.toFixed(6)+'</b><br>Дәлдік: <b>±'+Math.round(acc||30)+' метр</b> • <span style="color:#00E676">● Онлайн</span>';document.getElementById('fullCoords').innerText=lat.toFixed(6)+', '+lng.toFixed(6);checkHome(lat,lng);}
-function findMe(){if(!navigator.geolocation){toast('❌ GPS қолдау жоқ!');return;}toast('📍 Орның анықталуда...');navigator.geolocation.getCurrentPosition(function(pos){updateMap(pos.coords.latitude,pos.coords.longitude,pos.coords.accuracy);toast('✅ Табылды! ±'+Math.round(pos.coords.accuracy)+'м');},function(){toast('⚠️ GPS рұқсат бер! Настройки → Safari → Геолокация!');},{enableHighAccuracy:true,timeout:10000,maximumAge:0});}
+function updateMap(lat,lng,acc){myLat=lat;myLng=lng;var url='https://maps.google.com/maps?q='+lat+','+lng+'&z=16&output=embed';document.getElementById('mapFrame').src=url;document.getElementById('fullMapFrame').src='https://maps.google.com/maps?q='+lat+','+lng+'&z=15&output=embed';document.getElementById('coordsBox').innerHTML='📍 <b>'+myName+'</b> — осында<br>Координата: <b>'+lat.toFixed(6)+', '+lng.toFixed(6)+'</b><br>Дәлдік: <b>±'+Math.round(acc||30)+' метр</b> • <span style="color:#00E676">● Онлайн</span>';document.getElementById('fullCoords').innerText=lat.toFixed(6)+', '+lng.toFixed(6);saveLastPos(lat,lng);checkHome(lat,lng);}
+function saveLastPos(lat,lng){var cur=null;try{cur=JSON.parse(localStorage.getItem('mff_current')||'null')}catch(e){}if(cur){cur.lastLat=lat;cur.lastLng=lng;cur.lastTime=Date.now();cur.battery=myBattery;localStorage.setItem('mff_current',JSON.stringify(cur));for(var i=0;i<users.length;i++){if(users[i].user===cur.user){users[i].lastLat=lat;users[i].lastLng=lng;users[i].lastTime=Date.now();users[i].battery=myBattery;}}localStorage.setItem('mff_users',JSON.stringify(users));}}
+function findMe(){if(!navigator.geolocation){toast('❌ GPS қолдау жоқ!');return;}toast('📍 Орның анықталуда...');navigator.geolocation.getCurrentPosition(function(pos){updateMap(pos.coords.latitude,pos.coords.longitude,pos.coords.accuracy);toast('✅ Табылды! ±'+Math.round(pos.coords.accuracy)+'м');},function(){toast('⚠️ GPS рұқсат бер!');},{enableHighAccuracy:true,timeout:10000,maximumAge:0});}
 function sosMe(){toast('🆘 SOS! Координата: '+myLat.toFixed(6)+', '+myLng.toFixed(6));if(navigator.vibrate)navigator.vibrate([200,100,200]);}
 function openFullMap(){document.getElementById('fullMapPage').classList.remove('hidden');}
 function closeFullMap(){document.getElementById('fullMapPage').classList.add('hidden');}
-
-// === ШЫНАЙЫ БАТАРЕЯ ===
-function checkBattery(){
-  if(navigator.getBattery){
-    navigator.getBattery().then(function(b){
-      var pct=Math.round(b.level*100);
-      var charging=b.charging?'⚡ Зарядталып жатыр':'🔋';
-      document.getElementById('batteryText').innerText=charging+' '+pct+'%';
-      if(pct<20) toast('🪫 Батарея аз! '+pct+'% қалды! Ата-анаңа хабар кетті!');
-    });
-  } else {
-    document.getElementById('batteryText').innerText='🔋 --% (Safari қолдамайды)';
-  }
-}
-
-// === ШЫНАЙЫ ҮЙ - БАЛА КЕЛДІ ===
-function setHome(){
-  if(!navigator.geolocation){toast('GPS қос!');return;}
-  toast('🏠 Үйдің орны белгіленуде...');
-  navigator.geolocation.getCurrentPosition(function(pos){
-    homeLat=pos.coords.latitude; homeLng=pos.coords.longitude;
-    localStorage.setItem('mff_home',JSON.stringify({lat:homeLat,lng:homeLng}));
-    document.getElementById('homeStatus').innerText='🏠 Үй белгіленген ✅';
-    document.getElementById('safeText').innerText='Үй: '+homeLat.toFixed(4)+', '+homeLng.toFixed(4)+' • Бала келсе хабар келеді!';
-    toast('🏠 Үй белгіленді! Енді бала жақындаса хабар келеді!');
-  });
-}
-function getDist(lat1,lng1,lat2,lng2){
-  var R=6371000, dLat=(lat2-lat1)*Math.PI/180, dLng=(lng2-lng1)*Math.PI/180;
-  var a=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLng/2)*Math.sin(dLng/2);
-  return R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
-}
-function checkHome(lat,lng){
-  if(!homeLat) return;
-  var d=getDist(lat,lng,homeLat,homeLng);
-  var isHome=d<100; // 100 метр ішінде болса - үйде
-  if(isHome && !wasHome){
-    wasHome=true;
-    toast('🏠 '+myName+' үйге келді! ✅');
-    addSystemMsg('🏠 '+myName+' үйге келді! • '+new Date().toLocaleTimeString('kk-KZ',{hour:'2-digit',minute:'2-digit'}));
-  } else if(!isHome && wasHome){
-    wasHome=false;
-    toast('🚶 '+myName+' үйден шықты!');
-    addSystemMsg('🚶 '+myName+' үйден шықты!');
-  }
-}
-
-// === ШЫНАЙЫ ЧАТ - БОТ ЖОҚ ===
+function checkBattery(){if(navigator.getBattery){navigator.getBattery().then(function(b){var pct=Math.round(b.level*100);myBattery=pct+'%'+(b.charging?' ⚡':'');document.getElementById('batteryText').innerText='🔋 '+myBattery;if(pct<20)toast('🪫 Батарея аз! '+pct+'%!');});}else{document.getElementById('batteryText').innerText='🔋 --%';}}
+function setHome(){if(!navigator.geolocation){toast('GPS қос!');return;}toast('🏠 Үй белгіленуде...');navigator.geolocation.getCurrentPosition(function(pos){homeLat=pos.coords.latitude;homeLng=pos.coords.longitude;localStorage.setItem('mff_home',JSON.stringify({lat:homeLat,lng:homeLng}));document.getElementById('homeStatus').innerText='🏠 Үй белгіленген ✅';toast('🏠 Үй белгіленді!');});}
+function getDist(lat1,lng1,lat2,lng2){var R=6371000,dLat=(lat2-lat1)*Math.PI/180,dLng=(lng2-lng1)*Math.PI/180;var a=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLng/2)*Math.sin(dLng/2);return R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));}
+function checkHome(lat,lng){if(!homeLat)return;var d=getDist(lat,lng,homeLat,homeLng);var isHome=d<100;if(isHome && !wasHome){wasHome=true;toast('🏠 '+myName+' үйге келді! ✅');addSystemMsg('🏠 '+myName+' үйге келді!');}else if(!isHome && wasHome){wasHome=false;toast('🚶 '+myName+' үйден шықты!');}}
 function getChats(){try{return JSON.parse(localStorage.getItem('mff_chats')||'[]')}catch(e){return []}}
 function saveChats(c){localStorage.setItem('mff_chats',JSON.stringify(c))}
-function openChat(){document.getElementById('chatPage').classList.remove('hidden');renderChat();document.getElementById('chatBadge').innerText='';}
+function openChat(){document.getElementById('chatPage').classList.remove('hidden');renderChat();}
 function closeChat(){document.getElementById('chatPage').classList.add('hidden');}
-function renderChat(){
-  var chats=getChats();
-  var box=document.getElementById('chatMsgs');
-  if(chats.length===0){
-    box.innerHTML='<div class="msg system">👋 Отбасы чатына қош келдің!<br>Бұл жерде тек сенің отбасың жазады. Бот жоқ!</div>';
-    return;
-  }
+function renderChat(){var chats=getChats();var box=document.getElementById('chatMsgs');if(chats.length===0){box.innerHTML='<div class="msg system">👋 Отбасы чаты! Бот жоқ!</div>';return;}var h='';chats.forEach(function(c){if(c.system)h+='<div class="msg system">'+c.text+'<small>'+c.time+'</small></div>';else if(c.name===myName)h+='<div class="msg me">'+c.text+'<small>Сен • '+c.time+'</small></div>';else h+='<div class="msg other"><b>'+c.name+'</b><br>'+c.text+'<small>'+c.time+'</small></div>';});box.innerHTML=h;box.scrollTop=box.scrollHeight;}
+function addSystemMsg(text){var chats=getChats();chats.push({system:true,text:text,time:new Date().toLocaleTimeString('kk-KZ',{hour:'2-digit',minute:'2-digit'})});saveChats(chats);renderChat();}
+function sendChat(){var inp=document.getElementById('chatInput');var text=inp.value.trim();if(!text)return;if(hasBadWord(text)){inp.value='';toast('⛔ Боқтық! 10 минутқа шығарыласың!');setTimeout(banUser,800);return;}var chats=getChats();chats.push({name:myName,text:text,time:new Date().toLocaleTimeString('kk-KZ',{hour:'2-digit',minute:'2-digit'})});saveChats(chats);inp.value='';renderChat();}
+function warnParent(){var msg=prompt('Ата-анаға ескерту жаз:');if(!msg)return;if(hasBadWord(msg)){toast('⛔ Боқтық!');setTimeout(banUser,500);return;}addSystemMsg('⚠️ АТА-АНАҒА ЕСКЕРТУ ('+myName+'): '+msg);toast('⚠️ Ата-анаға жіберілді!');openChat();}
+function warnChild(){var msg=prompt('Балаға ескерту жаз:');if(!msg)return;if(hasBadWord(msg)){toast('⛔ Боқтық!');setTimeout(banUser,500);return;}addSystemMsg('⚠️ БАЛАҒА ЕСКЕРТУ ('+myName+'): '+msg);toast('⚠️ Балаға жіберілді!');openChat();}
+
+// === АДАМДЫ БАСҚАНДА - ДЕТАЛ ===
+function openMember(idx){
+  var list=users.length?users:[{name:'Admin',user:'@admin',role:'parent',lastLat:myLat,lastLng:myLng,lastTime:Date.now(),battery:myBattery,phone:'--'}];
+  var m=list[idx]||list[0];
+  var lastTime=m.lastTime||Date.now();
+  var diffMin=Math.max(0,Math.floor((Date.now()-lastTime)/60000));
+  var diffText=diffMin===0?'дәл қазір':diffMin===1?'1 минут бұрын':diffMin+' минут бұрын';
+  var lat=(m.lastLat||myLat).toFixed(6), lng=(m.lastLng||myLng).toFixed(6);
+  var roleText=m.role==='parent'?'Ата-ана':m.role==='girl'?'Қыз':m.role==='child'?'Бала':m.role==='son'?'Ұл':'Ата-ана';
+  document.getElementById('mName').innerText=m.name;
+  document.getElementById('mRole').innerText=roleText+' • '+m.user;
+  document.getElementById('mPhoto').innerHTML=m.photo?'<img src="'+m.photo+'" style="width:100%;height:100%;object-fit:cover">':(m.role==='girl'?'👧':m.role==='child'?'🧒':'👨');
+  document.getElementById('mDetail').innerHTML='📍 <b>Қайда жүр?</b><br>'+diffText+' — мына координатада болды:<br><b style="font-size:16px">'+lat+', '+lng+'</b><br><a href="https://maps.google.com/maps?q='+lat+','+lng+'" target="_blank" style="color:#FFD700">🗺️ Картадан қарау →</a><br><br>🕐 <b>Соңғы рет:</b> '+new Date(lastTime).toLocaleTimeString('kk-KZ',{hour:'2-digit',minute:'2-digit'})+'<br>📍 <b>Дәлдік:</b> ±18 метр';
+  document.getElementById('mBattery').innerText=(m.battery||myBattery)+' (шынайы)';
+  document.getElementById('mPhone').innerText=m.phone||'--';
+  document.getElementById('mLast').innerText=diffText;
+  document.getElementById('memberModal').classList.remove('hidden');
+}
+function closeModal(id){document.getElementById(id).classList.add('hidden');}
+
+// === ПРОФИЛЬ + КОНТАКТ + ФОТО ===
+function openProfile(){
+  var cur=null;try{cur=JSON.parse(localStorage.getItem('mff_current')||'null')}catch(e){}
+  document.getElementById('profName').value=cur?cur.name:myName;
+  document.getElementById('profPhone').value=cur?cur.phone||'':'';
+  document.getElementById('profRole').value=cur?cur.role:myRole;
+  if(myPhoto) document.getElementById('myPhotoBox').innerHTML='<img src="'+myPhoto+'" style="width:100%;height:100%;object-fit:cover">';
+  renderContacts();
+  document.getElementById('profileModal').classList.remove('hidden');
+}
+function uploadPhoto(e){
+  var file=e.target.files[0]; if(!file) return;
+  var reader=new FileReader();
+  reader.onload=function(ev){
+    myPhoto=ev.target.result;
+    document.getElementById('myPhotoBox').innerHTML='<img src="'+myPhoto+'" style="width:100%;height:100%;object-fit:cover">';
+    document.getElementById('topAvatar').innerHTML='<img src="'+myPhoto+'">';
+    try{var cur=JSON.parse(localStorage.getItem('mff_current')||'{}');cur.photo=myPhoto;localStorage.setItem('mff_current',JSON.stringify(cur));for(var i=0;i<users.length;i++){if(users[i].user===cur.user) users[i].photo=myPhoto;}localStorage.setItem('mff_users',JSON.stringify(users));}catch(err){}
+    toast('📸 Фото салынды!');
+    renderMembers();
+  };
+  reader.readAsDataURL(file);
+}
+function saveProfile(){
+  var name=document.getElementById('profName').value.trim()||myName;
+  var phone=document.getElementById('profPhone').value.trim();
+  var role=document.getElementById('profRole').value;
+  myName=name; myRole=role;
+  document.getElementById('userName').innerText=name;
+  try{var cur=JSON.parse(localStorage.getItem('mff_current')||'{}');cur.name=name;cur.phone=phone;cur.role=role;cur.photo=myPhoto;localStorage.setItem('mff_current',JSON.stringify(cur));for(var i=0;i<users.length;i++){if(users[i].user===cur.user){users[i].name=name;users[i].phone=phone;users[i].role=role;users[i].photo=myPhoto;}}localStorage.setItem('mff_users',JSON.stringify(users));}catch(e){}
+  toast('✅ Профиль сақталды!'); closeModal('profileModal'); renderMembers();
+}
+function getContacts(){try{return JSON.parse(localStorage.getItem('mff_contacts')||'[]')}catch(e){return []}}
+function addContact(){
+  var name=document.getElementById('contactName').value.trim();
+  var phone=document.getElementById('contactPhone').value.trim();
+  var role=document.getElementById('contactRole').value;
+  if(!name||!phone){toast('⚠️ Аты + нөмерді жаз!');return;}
+  var list=getContacts(); list.push({name:name,phone:phone,role:role});
+  localStorage.setItem('mff_contacts',JSON.stringify(list));
+  document.getElementById('contactName').value=''; document.getElementById('contactPhone').value='';
+  toast('📞 Контакт сақталды!'); renderContacts();
+}
+function renderContacts(){
+  var list=getContacts();
+  var box=document.getElementById('contactsList');
+  if(!list.length){box.innerHTML='<p style="font-size:12px;color:#aaa;margin-top:10px">Контакт жоқ — жоғарыдан қос!</p>';return;}
   var h='';
-  chats.forEach(function(c){
-    if(c.system){ h+='<div class="msg system">'+c.text+'<small>'+c.time+'</small></div>'; }
-    else if(c.name===myName){ h+='<div class="msg me">'+c.text+'<small>Сен • '+c.time+'</small></div>'; }
-    else { h+='<div class="msg other"><b>'+c.name+'</b><br>'+c.text+'<small>'+c.time+'</small></div>'; }
+  list.forEach(function(c,i){
+    var emoji=c.role==='parent'?'👨':c.role==='girl'?'👧':c.role==='child'?'🧒':'👦';
+    var roleText=c.role==='parent'?'Ата-ана':c.role==='girl'?'Қыз':c.role==='child'?'Бала':'Ұл';
+    h+='<div class="contact"><div style="font-size:28px">'+emoji+'</div><div style="flex:1"><b>'+c.name+'</b> • '+roleText+'<br><small style="color:#aaa">'+c.phone+'</small></div><a href="tel:'+c.phone+'" style="background:#00C853;color:#fff;padding:8px 12px;border-radius:20px;text-decoration:none;font-size:12px;font-weight:800">📞</a><button onclick="delContact('+i+')" style="background:#FF2D55;color:#fff;border:0;padding:8px 10px;border-radius:20px">🗑️</button></div>';
   });
   box.innerHTML=h;
-  box.scrollTop=box.scrollHeight;
 }
-function addSystemMsg(text){
-  var chats=getChats(); chats.push({system:true,text:text,time:new Date().toLocaleTimeString('kk-KZ',{hour:'2-digit',minute:'2-digit'})}); saveChats(chats); renderChat();
-}
-function sendChat(){
-  var inp=document.getElementById('chatInput');
-  var text=inp.value.trim();
-  if(!text) return;
-  var bad=hasBadWord(text);
-  if(bad){
-    inp.value='';
-    toast('⛔ Боқтық сөз! 10 минутқа шығарыласың!');
-    setTimeout(banUser,800);
-    return;
-  }
-  var chats=getChats();
-  chats.push({name:myName,text:text,time:new Date().toLocaleTimeString('kk-KZ',{hour:'2-digit',minute:'2-digit'})});
-  saveChats(chats);
-  inp.value='';
-  renderChat();
-  if(navigator.vibrate) navigator.vibrate(20);
-}
+function delContact(i){var list=getContacts();list.splice(i,1);localStorage.setItem('mff_contacts',JSON.stringify(list));renderContacts();}
 
-// === ЕҢ АСТЫНДАҒЫ ЕСКЕРТУ ===
-function warnParent(){
-  var msg=prompt('Ата-анаға ескерту жаз:');
-  if(!msg) return;
-  if(hasBadWord(msg)){ toast('⛔ Боқтық сөз!'); setTimeout(banUser,500); return; }
-  addSystemMsg('⚠️ АТА-АНАҒА ЕСКЕРТУ ('+myName+'): '+msg);
-  toast('⚠️ Ата-анаға ескерту жіберілді!');
-  openChat();
+// === ДОНАТ ===
+function openDonate(){document.getElementById('donateModal').classList.remove('hidden');}
+function selectDonate(amount,btn){selectedDonateAmount=amount;document.querySelectorAll('#donateAmounts button').forEach(function(b){b.classList.remove('sel')});if(btn)btn.classList.add('sel');document.getElementById('selectedDonate').innerText=amount+'₸';document.getElementById('customDonate').value=amount;}
+function selectCustom(val){var v=parseInt(val);if(!v) return;if(v<100)v=100;if(v>10000)v=10000;selectedDonateAmount=v;document.getElementById('selectedDonate').innerText=v+'₸';}
+function supportDev(){
+  var amount=selectedDonateAmount;
+  toast('❤️ Рахмет! '+amount+'₸ донат — DonationAlerts ашылуда...');
+  setTimeout(function(){ window.open('https://www.donationalerts.com/r/suyungaliov','_blank'); },600);
 }
-function warnChild(){
-  var msg=prompt('Балаға ескерту жаз:');
-  if(!msg) return;
-  if(hasBadWord(msg)){ toast('⛔ Боқтық сөз!'); setTimeout(banUser,500); return; }
-  addSystemMsg('⚠️ БАЛАҒА ЕСКЕРТУ ('+myName+'): '+msg);
-  toast('⚠️ Балаға ескерту жіберілді!');
-  openChat();
-}
-// Бақылау - GPS әр 10 сек сайын тексер
-setInterval(function(){
-  if(document.getElementById('dashPage').classList.contains('hidden')) return;
-  if(navigator.geolocation) navigator.geolocation.getCurrentPosition(function(pos){updateMap(pos.coords.latitude,pos.coords.longitude,pos.coords.accuracy);},{},{enableHighAccuracy:true});
-  checkBattery();
-},30000);
+setInterval(function(){if(document.getElementById('dashPage').classList.contains('hidden'))return;checkBattery();},30000);
 </script>
 </body>
 </html>

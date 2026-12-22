@@ -58,7 +58,7 @@ input,select{width:100%;padding:13px;border:0;border-radius:12px;font-size:15px;
 <button class="btn" onclick="doLogin()">Кіру →</button>
 <button class="btn2" onclick="openSupport()">🛠️ Техподдержка</button>
 <span class="link" onclick="showRegister()">Аккаунтың жоқ па? Тіркелу →</span>
-<p style="text-align:center;color:#555;font-size:10px;margin-top:15px">v3.2 • FIREBASE + ADMIN • MY FAMILY FIND KZ</p></div></div>
+<p style="text-align:center;color:#555;font-size:10px;margin-top:15px">v3.1 • FIREBASE + ADMIN • MY FAMILY FIND KZ</p></div></div>
 
 <div class="lw hidden" id="regCard"><div class="lg"><h2 style="text-align:center">✨ ТІРКЕЛУ</h2>
 <label>Аты</label><input id="regName" placeholder="Ана">
@@ -114,7 +114,7 @@ const firebaseConfig = {
 };
 const app = initializeApp(firebaseConfig);
 const db = getDatabase(app);
-const ADMIN_PASS = "Serikbol2026!";
+const ADMIN_PASS = "KZ-Family-2026!_9xQ7#Admin$Atyrau";
 let myName='Admin', myUser='', myCode='', myRole='parent', myLat=47.0945, myLng=51.9237, joinedCode='', adminFails=0, adminBlockedUntil=0;
 function toast(m){let o=document.querySelector('.toast');if(o)o.remove();let t=document.createElement('div');t.className='toast';t.innerText=m;document.body.appendChild(t);setTimeout(()=>t.remove(),3000)}
 function randomCode(){let c='ABCDEFGHJKMNPQRSTUVWXYZ23456789',s='';for(let i=0;i<6;i++)s+=c[Math.floor(Math.random()*c.length)];return s}
@@ -188,7 +188,7 @@ window.openQuickCall=()=>quickCallModal.classList.remove('hidden');
 window.openAdmin=()=>{ adminLogin.style.display='block'; adminPanel.style.display='none'; adminPassInput.value=''; adminModal.classList.remove('hidden'); };
 window.checkAdmin=()=>{
   if(Date.now()<adminBlockedUntil){ toast('⛔ 1 минут күт!'); return; }
-  if(adminPassInput.value.trim()===ADMIN_PASS){
+  if(adminPassInput.value===ADMIN_PASS){
     adminFails=0; adminLogin.style.display='none'; adminPanel.style.display='block'; toast('✅ Админ!');
     onValue(ref(db,'users'),snap=>{
       let d=snap.val()||{}; let arr=Object.values(d);

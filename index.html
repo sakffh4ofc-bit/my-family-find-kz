@@ -58,7 +58,7 @@ input,select{width:100%;padding:13px;border:0;border-radius:12px;font-size:15px;
 <button class="btn" onclick="doLogin()">Кіру →</button>
 <button class="btn2" onclick="openSupport()">🛠️ Техподдержка</button>
 <span class="link" onclick="showRegister()">Аккаунтың жоқ па? Тіркелу →</span>
-<p style="text-align:center;color:#555;font-size:10px;margin-top:15px">v3.1 • FIREBASE + ADMIN • MY FAMILY FIND KZ</p></div></div>
+<p style="text-align:center;color:#555;font-size:10px;margin-top:15px">v3.2 • FIREBASE + ADMIN • MY FAMILY FIND KZ</p></div></div>
 
 <div class="lw hidden" id="regCard"><div class="lg"><h2 style="text-align:center">✨ ТІРКЕЛУ</h2>
 <label>Аты</label><input id="regName" placeholder="Ана">
@@ -135,7 +135,6 @@ window.joinFamily=()=>{
   set(ref(db,'family/'+myUser),{name:myName,user:myUser,role:myRole,code:myCode,joined:c,lat:myLat,lng:myLng,time:Date.now(),online:true});
   toast('✅ Қосылды!'); closeModal('familyModal');
 };
-// КҮШЕЙТІЛГЕН ТІРКЕЛУ
 window.doRegister=async()=>{
   let name=regName.value.trim(), user=regUser.value.trim().replace('@','').toLowerCase(), phone=regPhone.value.trim(), pass=regPass.value||'', role=regRole.value, fam=regFamilyCode.value.trim().toUpperCase();
   if(!name||!user){toast('⚠️ Аты + username!');return}
@@ -186,11 +185,10 @@ window.sendChat=()=>{
   push(ref(db,'chat'),{name:myName,text:t,time:Date.now()}); chatInput.value='';
 };
 window.openQuickCall=()=>quickCallModal.classList.remove('hidden');
-// ЖАҢА АДМИН ПАНЕЛЬ
 window.openAdmin=()=>{ adminLogin.style.display='block'; adminPanel.style.display='none'; adminPassInput.value=''; adminModal.classList.remove('hidden'); };
 window.checkAdmin=()=>{
   if(Date.now()<adminBlockedUntil){ toast('⛔ 1 минут күт!'); return; }
-  if(adminPassInput.value===ADMIN_PASS){
+  if(adminPassInput.value.trim()===ADMIN_PASS){
     adminFails=0; adminLogin.style.display='none'; adminPanel.style.display='block'; toast('✅ Админ!');
     onValue(ref(db,'users'),snap=>{
       let d=snap.val()||{}; let arr=Object.values(d);

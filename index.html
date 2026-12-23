@@ -29,7 +29,7 @@ label{font-size:13px;font-weight:800;display:block;margin:12px 0 5px}input,selec
 <button class="btn2" onclick="openSupport()">🛠️ Техподдержка</button>
 <span class="link" onclick="showRegister()">Аккаунтың жоқ па? Тіркелу →</span>
 <span class="link" style="color:#aaa" onclick="resetAll()">⚠️ Кірмей жатыр ма? Тазалау!</span>
-<p onclick="openAdmin()" style="text-align:center;color:#333;font-size:10px;margin-top:15px">v2.4 • MY FAMILY FIND KZ</p></div></div>
+<p onclick="openAdmin()" style="text-align:center;color:#333;font-size:10px;margin-top:15px">v3.3 • MY FAMILY FIND KZ</p></div></div>
 <div class="lw hidden" id="regCard"><div class="lg"><h2 style="text-align:center">✨ ТІРКЕЛУ</h2>
 <label>Аты</label><input id="regName" placeholder="Ана"><label>@username</label><input id="regUser" placeholder="ana"><label>Телефон</label><input id="regPhone" placeholder="87064478005"><label>Пароль</label><input type="password" id="regPass" placeholder="1234"><label>Сен кімсің?</label><select id="regRole"><option value="parent">Ата-ана</option><option value="child">Бала</option><option value="girl">Қыз</option><option value="son">Ұл</option></select><label>Отбасы коды (ссылкамен келсең бос қалдыр)</label><input id="regFamilyCode" placeholder="Бос қалдыр">
 <button class="btn" onclick="doRegister()">Тіркелу ✨</button><span class="link" onclick="showLogin()">← Артқа</span></div></div>
@@ -63,7 +63,7 @@ label{font-size:13px;font-weight:800;display:block;margin:12px 0 5px}input,selec
 <div class="act" onclick="supportDev()" style="grid-column:span 2;background:linear-gradient(135deg,#7C4DFF,#FF2D55)">❤️<br><b>Разработчикті қолдау</b></div>
 </div>
 <div style="text-align:center"><button onclick="doLogout()" style="background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2);padding:10px 22px;border-radius:20px">🚪 Шығу</button><button onclick="requestExitFamily()" style="background:rgba(255,45,85,.2);color:#FF2D55;border:1px solid #FF2D55;padding:10px 22px;border-radius:20px;margin-left:8px">🚪 Отбасыдан шығу</button></div>
-<p onclick="openAdmin()" style="text-align:center;color:#222;font-size:10px;padding:10px">v2.4</p>
+<p onclick="openAdmin()" style="text-align:center;color:#222;font-size:10px;padding:10px">v3.3</p>
 <div class="nav"><div class="on">🏠<br>Басты</div><div onclick="openChat()">💬<br>Чат</div><div onclick="openProfile()">👤<br>Профиль</div><div onclick="openSupport()">🛠️<br>Қолдау</div></div>
 </div>
 <div class="md hidden" id="memberModal"><div class="box"><button class="x" onclick="closeModal('memberModal')">✕</button><div style="text-align:center"><div id="mPhoto" style="width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,#FFD700,#FF6B00);display:flex;align-items:center;justify-content:center;font-size:36px;margin:0 auto;overflow:hidden">👨</div><h3 id="mName">Admin</h3><span id="mRole" style="font-size:12px;color:#aaa"></span></div><div class="row" id="mDetail"></div><div class="row">🔋 Заряд: <span id="mBattery">--%</span><br>📱 Телефон: <span id="mPhone">--</span><br>🕐 Соңғы: <span id="mLast"></span><br>📶 Статус: <span id="mOnline"></span></div><button class="btn" onclick="openChat()">💬 Оған жазу</button></div></div>
@@ -81,6 +81,15 @@ label{font-size:13px;font-weight:800;display:block;margin:12px 0 5px}input,selec
 <div class="md hidden" id="featureModal"><div class="box"><button class="x" onclick="closeModal('featureModal')">✕</button><h3 id="featureTitle">Функция</h3><div id="featureBody"></div></div></div>
 <div class="md hidden" id="dangerModal"><div class="box"><button class="x" onclick="closeModal('dangerModal')">✕</button><h3>🛡️ Қауіпті орын</h3><label>Қауіпті орын аты</label><input id="dangerName" placeholder="Мысалы: Құрылыс"><button class="btn" onclick="addDanger()">+ Қосу</button><div id="dangerList"></div><p style="font-size:12px;color:#aaa">Бала ол жерге барса, чатқа «Қауіпті!» деп кетеді.</p></div></div>
 <div class="chat hidden" id="chatPage"><div class="c-top"><button onclick="closeChat()">← Артқа</button><b>💬 Отбасы чаты — Ата-ана + Бауырлар</b><span style="color:#00E676;font-size:12px">● Онлайн</span></div><div class="c-ms" id="chatMsgs"></div><div class="c-in"><input id="chatInput" placeholder="Хабарлама..." onkeypress="if(event.key==='Enter')sendChat()"><button onclick="sendChat()">➤</button></div></div>
+<script>
+// === v3.3 FIREBASE SYNC - ескі кодқа тиіспедім, тек астына қостым ===
+var FB_URL="https://my-family-find-kz-default-rtdb.firebaseio.com/mff_v33.json";
+var _fbLast="";
+function fbPush(){try{var data={};["mff_users","mff_chats","mff_contacts","mff_meds","mff_sites","mff_shop","mff_dangers","mff_exit_reqs","mff_maint","mff_current"].forEach(function(k){var v=localStorage.getItem(k);if(v)data[k]=v});var s=JSON.stringify(data);if(s===_fbLast)return;_fbLast=s;fetch(FB_URL,{method:"PUT",body:s});}catch(e){}}
+function fbPull(){fetch(FB_URL).then(function(r){return r.json()}).then(function(d){if(!d)return;var changed=false;Object.keys(d).forEach(function(k){if(localStorage.getItem(k)!==d[k]){localStorage.setItem(k,d[k]);changed=true}});if(changed){reloadUsers();if(typeof renderMembers==="function")renderMembers();if(typeof renderChat==="function")renderChat();}}).catch(function(){})}
+setInterval(function(){fbPush();fbPull()},3000);
+var _oldSet=localStorage.setItem.bind(localStorage);localStorage.setItem=function(k,v){_oldSet(k,v);fbPush()};
+</script>
 <script>
 var users=[];try{users=JSON.parse(localStorage.getItem('mff_users')||'[]')}catch(e){users=[]}
 var myLat=47.0945,myLng=51.9237,myName='Admin',myRole='parent',myPhoto='',myBattery='--%',myFamilyCode='',selDon=1000,familyUnlocked=false,mapUnlockedFor=null,invisibleMode=false;

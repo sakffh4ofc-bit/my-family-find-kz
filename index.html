@@ -237,4 +237,38 @@ function openHistory(){if(!isPremium()){toast('👑 Тарих — тек PREMIU
 function clearHist(){localStorage.setItem('mff_hist','[]');openHistory()}
 var _oldSavePos=savePos;savePos=function(lat,lng){_oldSavePos(lat,lng);try{saveHist(lat,lng);checkGeo(lat,lng)}catch(e){}};
 setTimeout(applyLang,300);
+  <script>
+// ===== FIX: Толық перевод =====
+var TRANS_FIX={
+en:{"Сәлем":"Hello","Отбасың қауіпсіз":"Your family is safe","МАҢЫЗДЫ! МОШЕННИКТЕН ҚОРҒАНУ!":"IMPORTANT! FRAUD PROTECTION!","Карта жабық":"Map is closed","Менің орным":"My location","Чат":"Chat","Тез қоңырау":"Quick call","Фото дәлел":"Photo proof","Дәрі":"Medicine","Жылдам әрекеттер":"Quick actions","Отбасы мүшелері":"Family members","Қауіпті аймақ":"Danger zone","Тарих":"History","Басты":"Home","Профиль":"Profile","Кіру →":"Login →","Тіркелу ✨":"Register ✨"},
+es:{"Сәлем":"Hola","Отбасың қауіпсіз":"Tu familia está segura","МАҢЫЗДЫ! МОШЕННИКТЕН ҚОРҒАНУ!":"¡IMPORTANTE! ¡PROTECCIÓN CONTRA FRAUDE!","Менің орным":"Mi ubicación","Чат":"Chat","Жылдам әрекеттер":"Acciones rápidas","Отбасы мүшелері":"Miembros de la familia","Қауіпті аймақ":"Zona peligrosa","Тарих":"Historial","Басты":"Inicio","Профиль":"Perfil","Кіру →":"Entrar →"},
+zh:{"Сәлем":"你好","Менің орным":"我的位置","Чат":"聊天","Жылдам әрекеттер":"快速操作","Отбасы мүшелері":"家庭成员","Қауіпті аймақ":"危险区域","Тарих":"历史","Басты":"首页","Кіру →":"登录 →"},
+pt:{"Сәлем":"Olá","Менің орным":"Minha localização","Жылдам әрекеттер":"Ações rápidas","Отбасы мүшелері":"Membros da família","Қауіпті аймақ":"Zona perigosa","Тарих":"Histórico","Басты":"Início","Кіру →":"Entrar →"},
+br:{"Сәлем":"Olá","Менің орным":"Minha localização","Жылдам әрекеттер":"Ações rápidas","Отбасы мүшелері":"Membros da família","Қауіпті аймақ":"Zona perigosa","Тарих":"Histórico","Басты":"Início","Кіру →":"Entrar →"},
+uk:{"Сәлем":"Привіт","Менің орным":"Моє місце","Жылдам әрекеттер":"Швидкі дії","Отбасы мүшелері":"Члени сім'ї","Қауіпті аймақ":"Небезпечна зона","Тарих":"Історія","Басты":"Головна","Кіру →":"Увійти →"},
+uz:{"Сәлем":"Salom","Менің орным":"Mening joyim","Жылдам әрекеттер":"Tez harakatlar","Отбасы мүшелері":"Oila a'zolari","Қауіпті аймақ":"Xavfli hudud","Тарих":"Tarix","Басты":"Bosh","Кіру →":"Kirish →"},
+ky:{"Сәлем":"Salam","Менің орным":"Mening ornim","Жылдам әрекеттер":"Tez araketler","Отбасы мүшелері":"Üy-bülö","Қауіпті аймақ":"Kooptuu aymak","Тарих":"Tarjymal","Басты":"Bashky","Кіру →":"Kirüü →"},
+ja:{"Сәлем":"こんにちは","Менің орным":"私の場所","Жылдам әрекеттер":"クイックアクション","Отбасы мүшелері":"家族メンバー","Қауіпті аймақ":"危険エリア","Тарих":"履歴","Басты":"ホーム","Кіру →":"ログイン →"},
+az:{"Сәлем":"Salam","Менің орным":"Mənim yerim","Жылдам әрекеттер":"Tez hərəkətlər","Отбасы мүшелері":"Ailə üzvləri","Қауіпті аймақ":"Təhlükəli zona","Тарих":"Tarix","Басты":"Əsas","Кіру →":"Giriş →"},
+tr:{"Сәлем":"Merhaba","Менің орным":"Konumum","Жылдам әрекеттер":"Hızlı işlemler","Отбасы мүшелері":"Aile üyeleri","Қауіпті аймақ":"Tehlikeli bölge","Тарих":"Geçmiş","Басты":"Ana","Кіру →":"Giriş →"},
+ar:{"Сәлем":"مرحبا","Менің орным":"موقعي","Жылдам әрекеттер":"إجراءات سريعة","Отбасы мүшелері":"أفراد العائلة","Қауіпті аймақ":"منطقة خطرة","Тарих":"السجل","Басты":"الرئيسية","Кіру →":"دخول →"},
+hi:{"Сәлем":"नमस्ते","Менің орным":"मेरी जगह","Жылдам әрекеттер":"त्वरित क्रियाएँ","Отбасы мүшелері":"परिवार के सदस्य","Қауіпті аймақ":"खतरनाक क्षेत्र","Тарих":"इतिहास","Басты":"होम","Кіру →":"लॉगिन →"}
+};
+var _origMap=[];
+function _saveOrig(){ if(_origMap.length) return; var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null,false); while(w.nextNode()){ if(w.currentNode.parentNode.tagName!=='SCRIPT'&&w.currentNode.parentNode.tagName!=='STYLE') _origMap.push([w.currentNode,w.currentNode.nodeValue]); } }
+applyLang=function(){
+  _saveOrig();
+  var L=LANGS.find(function(x){return x.code===curLang})||LANGS[0];
+  var b=document.getElementById('langBtn'); if(b) b.innerText=L.flag+' '+L.short+' ▼';
+  localStorage.setItem('mff_lang',curLang);
+  if(curLang==='kk'){ _origMap.forEach(function(p){ p[0].nodeValue=p[1]; }); }
+  else{
+    var d=TRANS_FIX[curLang]||{};
+    _origMap.forEach(function(p){
+      var t=p[1]; Object.keys(d).forEach(function(k){ if(t.indexOf(k)!==-1) t=t.split(k).join(d[k]); }); p[0].nodeValue=t;
+    });
+  }
+  renderLangDrop();
+};
+</script>
 </script></body></html>
